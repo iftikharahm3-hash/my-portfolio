@@ -1,2098 +1,1043 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iftikhar Ahmad, Ph.D., AFHEA| Research Fellow & Global Talent</title>
-    <meta name="description" content="Portfolio of Dr. Iftikhar Ahmad, AFHEA - Research Fellow in Satellite Navigation at Cranfield University, endorsed as Global Talent by Royal Academy of Engineering">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #0f172a;
-            --accent: #3b82f6;
-            --gold: #f59e0b;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }
-        
-        .font-display {
-            font-family: 'Playfair Display', serif;
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e3a5f);
-            background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
-        }
-        
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(59, 130, 246, 0.5);
-            border-radius: 50%;
-            animation: float 20s infinite linear;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
-        }
-        
-        /* Realistic UAV/Drone Animation */
-        .uav {
-            position: absolute;
-            width: 120px;
-            height: 120px;
-            z-index: 5;
-            opacity: 0.85;
-            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
-        }
-        
-        .uav-svg {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-        }
-        
-        /* Propeller blur effect for realistic spinning */
-        .propeller-blur {
-            animation: propellerSpin 0.05s linear infinite;
-            transform-origin: center;
-        }
-        
-        @keyframes propellerSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        
-        /* LED blink animation */
-        .led-red {
-            animation: ledBlinkRed 1s ease-in-out infinite;
-        }
-        
-        .led-green {
-            animation: ledBlinkGreen 1s ease-in-out infinite 0.5s;
-        }
-        
-        @keyframes ledBlinkRed {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; filter: drop-shadow(0 0 4px #ef4444); }
-        }
-        
-        @keyframes ledBlinkGreen {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; filter: drop-shadow(0 0 4px #22c55e); }
-        }
-        
-        /* UAV floating/hovering animation */
-        .uav-float-1 {
-            animation: uavFly1 25s infinite linear;
-        }
-        
-        .uav-float-2 {
-            animation: uavFly2 30s infinite linear;
-        }
-        
-        /* Hover bobbing effect */
-        .uav-hover {
-            animation: uavBob 2s ease-in-out infinite;
-        }
-        
-        @keyframes uavBob {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-        
-        @keyframes uavFly1 {
-            0% { transform: translate(-150px, 80vh) rotate(-3deg) scale(0.9); opacity: 0; }
-            5% { opacity: 0.85; }
-            25% { transform: translate(25vw, 60vh) rotate(2deg) scale(1); }
-            50% { transform: translate(50vw, 40vh) rotate(-2deg) scale(0.95); }
-            75% { transform: translate(75vw, 55vh) rotate(2deg) scale(1); }
-            95% { opacity: 0.85; }
-            100% { transform: translate(120vw, 30vh) rotate(0deg) scale(0.9); opacity: 0; }
-        }
-        
-        @keyframes uavFly2 {
-            0% { transform: translate(120vw, 50vh) rotate(3deg) scale(0.85); opacity: 0; }
-            5% { opacity: 0.75; }
-            25% { transform: translate(80vw, 70vh) rotate(-2deg) scale(0.95); }
-            50% { transform: translate(50vw, 45vh) rotate(2deg) scale(1); }
-            75% { transform: translate(25vw, 65vh) rotate(-2deg) scale(0.9); }
-            95% { opacity: 0.75; }
-            100% { transform: translate(-150px, 35vh) rotate(0deg) scale(0.85); opacity: 0; }
-        }
-        
-        /* 5G Signal Transmission Effects */
-        .uav-5g-container {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            overflow: visible;
-        }
-        
-        /* 5G Badge */
-        .badge-5g {
-            position: absolute;
-            background: linear-gradient(135deg, #06b6d4, #3b82f6);
-            color: white;
-            font-size: 8px;
-            font-weight: bold;
-            padding: 2px 4px;
-            border-radius: 3px;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
-            animation: badgePulse 2s ease-in-out infinite;
-            z-index: 20;
-        }
-        
-        @keyframes badgePulse {
-            0%, 100% { box-shadow: 0 0 5px rgba(6, 182, 212, 0.5); }
-            50% { box-shadow: 0 0 15px rgba(6, 182, 212, 1); }
-        }
-        
-        /* 5G Signal Waves */
-        .signal-5g-wave {
-            position: absolute;
-            border: 2px solid rgba(6, 182, 212, 0.6);
-            border-radius: 50%;
-            opacity: 0;
-            animation: signal5GEmit 1.5s ease-out infinite;
-            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-        }
-        
-        .signal-5g-wave:nth-child(1) { animation-delay: 0s; width: 30px; height: 30px; }
-        .signal-5g-wave:nth-child(2) { animation-delay: 0.3s; width: 50px; height: 50px; }
-        .signal-5g-wave:nth-child(3) { animation-delay: 0.6s; width: 70px; height: 70px; }
-        .signal-5g-wave:nth-child(4) { animation-delay: 0.9s; width: 90px; height: 90px; }
-        
-        @keyframes signal5GEmit {
-            0% {
-                opacity: 0.8;
-                transform: translate(-50%, -50%) scale(0.5);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(1.2);
-            }
-        }
-        
-        /* 5G Beam */
-        .uav-5g-beam {
-            position: absolute;
-            width: 4px;
-            background: linear-gradient(to bottom, rgba(6, 182, 212, 0.8), transparent);
-            opacity: 0.6;
-            animation: beamPulse 2s ease-in-out infinite;
-            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.8));
-        }
-        
-        @keyframes beamPulse {
-            0%, 100% { opacity: 0.3; height: 40px; }
-            50% { opacity: 0.8; height: 80px; }
-        }
-        
-        /* Data Particles */
-        .data-particle {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: #22d3ee;
-            border-radius: 50%;
-            box-shadow: 0 0 6px #22d3ee;
-            animation: dataTransmit 2s linear infinite;
-        }
-        
-        @keyframes dataTransmit {
-            0% {
-                transform: translateY(0) translateX(0) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100px) translateX(20px) scale(0);
-                opacity: 0;
-            }
-        }
-        
-        /* Wireless Signal Communication */
-        .uav-signal {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 200px;
-            height: 200px;
-            pointer-events: none;
-            z-index: 10;
-        }
-        
-        .uav-comm-wave {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border: 2px solid rgba(34, 197, 94, 0.6);
-            border-radius: 50%;
-            opacity: 0;
-            animation: uavSignalEmit 2s ease-out infinite;
-        }
-        
-        .uav-comm-wave:nth-child(1) { animation-delay: 0s; width: 40px; height: 40px; }
-        .uav-comm-wave:nth-child(2) { animation-delay: 0.4s; width: 70px; height: 70px; }
-        .uav-comm-wave:nth-child(3) { animation-delay: 0.8s; width: 100px; height: 100px; }
-        
-        @keyframes uavSignalEmit {
-            0% {
-                opacity: 0.8;
-                transform: translate(-50%, -50%) scale(0.5);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(1.5);
-            }
-        }
-        
-        /* Communication Link Line */
-        .comm-link {
-            position: absolute;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.8), transparent);
-            opacity: 0;
-            animation: commPulse 3s ease-in-out infinite;
-            z-index: 4;
-            filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.8));
-        }
-        
-        @keyframes commPulse {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 0.6; }
-        }
-        
-        /* Satellite Animation */
-        .satellite {
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            z-index: 5;
-            opacity: 0.6;
-        }
-        
-        .satellite-body {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 16px;
-            height: 16px;
-            background: linear-gradient(135deg, #8b5cf6, #6366f1);
-            border-radius: 50%;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.3);
-        }
-        
-        .satellite-panel {
-            position: absolute;
-            top: 50%;
-            width: 35px;
-            height: 12px;
-            background: linear-gradient(180deg, #1e3a5f, #0f172a, #1e3a5f);
-            border: 1px solid rgba(139, 92, 246, 0.5);
-            border-radius: 2px;
-            transform: translateY(-50%);
-        }
-        
-        .satellite-panel::before {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            right: 2px;
-            bottom: 2px;
-            background: repeating-linear-gradient(
-                90deg,
-                rgba(139, 92, 246, 0.3) 0px,
-                rgba(139, 92, 246, 0.3) 3px,
-                transparent 3px,
-                transparent 6px
-            );
-            border-radius: 1px;
-        }
-        
-        .satellite-panel.left {
-            right: 50%;
-            margin-right: 8px;
-            animation: panelPulse 3s ease-in-out infinite;
-        }
-        
-        .satellite-panel.right {
-            left: 50%;
-            margin-left: 8px;
-            animation: panelPulse 3s ease-in-out infinite 1.5s;
-        }
-        
-        @keyframes panelPulse {
-            0%, 100% { opacity: 0.7; }
-            50% { opacity: 1; }
-        }
-        
-        .satellite-dish {
-            position: absolute;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 10px;
-            height: 8px;
-            background: linear-gradient(180deg, #6366f1, #4f46e5);
-            border-radius: 0 0 50% 50%;
-        }
-        
-        .satellite-signal {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100px;
-            height: 100px;
-            pointer-events: none;
-        }
-        
-        .signal-wave {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border: 1px solid rgba(139, 92, 246, 0.4);
-            border-radius: 50%;
-            opacity: 0;
-            animation: signalEmit 2s ease-out infinite;
-        }
-        
-        .signal-wave:nth-child(1) { animation-delay: 0s; }
-        .signal-wave:nth-child(2) { animation-delay: 0.5s; }
-        .signal-wave:nth-child(3) { animation-delay: 1s; }
-        
-        @keyframes signalEmit {
-            0% {
-                width: 20px;
-                height: 20px;
-                opacity: 0.8;
-            }
-            100% {
-                width: 100px;
-                height: 100px;
-                opacity: 0;
-            }
-        }
-        
-        .satellite-orbit-1 {
-            animation: satelliteOrbit1 40s infinite linear;
-        }
-        
-        .satellite-orbit-2 {
-            animation: satelliteOrbit2 50s infinite linear;
-        }
-        
-        @keyframes satelliteOrbit1 {
-            0% { transform: translate(10vw, 15vh) rotate(0deg); }
-            25% { transform: translate(40vw, 10vh) rotate(90deg); }
-            50% { transform: translate(70vw, 20vh) rotate(180deg); }
-            75% { transform: translate(45vw, 25vh) rotate(270deg); }
-            100% { transform: translate(10vw, 15vh) rotate(360deg); }
-        }
-        
-        @keyframes satelliteOrbit2 {
-            0% { transform: translate(85vw, 70vh) rotate(180deg); }
-            25% { transform: translate(60vw, 75vh) rotate(270deg); }
-            50% { transform: translate(30vw, 68vh) rotate(360deg); }
-            75% { transform: translate(55vw, 63vh) rotate(450deg); }
-            100% { transform: translate(85vw, 70vh) rotate(540deg); }
-        }
-        
-        /* Constellation Lines */
-        .constellation-line {
-            position: absolute;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
-            transform-origin: left center;
-            pointer-events: none;
-            z-index: 4;
-        }
-        
-        .glass {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .glass-card {
-            background: rgba(30, 41, 59, 0.5);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
-        }
-        
-        .glass-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(59, 130, 246, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-        
-        .timeline-line {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
-        }
-        
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 16px;
-            height: 16px;
-            background: #3b82f6;
-            border-radius: 50%;
-            border: 3px solid #0f172a;
-            z-index: 10;
-        }
-        
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-        
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .skill-bar {
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            width: 0;
-            transition: width 1.5s ease;
-        }
-        
-        .nav-link {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #3b82f6;
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: #3b82f6;
-            border-radius: 4px;
-        }
-        
-        .pub-card {
-            transition: all 0.3s ease;
-            border-left: 3px solid transparent;
-        }
-        
-        .pub-card:hover {
-            border-left-color: #3b82f6;
-            background: rgba(59, 130, 246, 0.05);
-        }
-        
-        .stat-number {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
-        }
-        
-        .mobile-menu.active {
-            transform: translateX(0);
-        }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Dr Iftikhar Ahmad, Postdoctoral Research Associate at the University of Glasgow. UAV communications, beam and blockage prediction, and machine learning for 5G and 6G networks." />
+<link rel="icon" href="data:," />
+<title>Dr Iftikhar Ahmad | UAV Communications and 6G Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#051220;
+    --bg-2:#071a2e;
+    --panel:#0a2138;
+    --panel-2:#0d2a47;
+    --line:rgba(125,211,252,.16);
+    --line-strong:rgba(125,211,252,.32);
+    --text:#ecf6fa;
+    --muted:#a9c6d6;
+    --faint:#7fa3b8;
+    --teal:#2dd4bf;
+    --cyan:#38bdf8;
+    --amber:#fbbf24;
+    --red:#fb7185;
+    --radius:20px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      linear-gradient(rgba(56,189,248,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.045) 1px, transparent 1px),
+      radial-gradient(1100px 620px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+      radial-gradient(900px 560px at -10% 30%, rgba(56,189,248,.10), transparent 60%),
+      var(--bg);
+    background-size:44px 44px,44px 44px,auto,auto,auto;
+    color:var(--text);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:rgba(45,212,191,.35)}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
 
-        .social-icon {
-            transition: all 0.3s ease;
-        }
-        .social-icon:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
-        }
+  /* Nav */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,18,32,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+  .brand{display:flex;align-items:center;gap:.65rem;color:var(--text);text-decoration:none;font-weight:700;min-height:44px;white-space:nowrap;flex:none}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,212,191,.55);animation:pulse 2.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.5)}70%{box-shadow:0 0 0 12px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  .brand small{display:block;font-weight:500;color:var(--faint);font-size:.78rem;line-height:1.2}
+  nav.links{display:flex;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:.65rem .8rem;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--text);background:rgba(56,189,248,.10)}
 
-        .profile-image {
-            border: 4px solid rgba(59, 130, 246, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
-        }
-        .profile-image:hover {
-            transform: scale(1.02);
-            border-color: rgba(59, 130, 246, 0.6);
-            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.2);
-        }
+  /* Hero */
+  .hero{padding:4.5rem 0 3.5rem;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .role{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--teal);letter-spacing:.02em;margin:0 0 1.1rem}
+  .role:not(.has-icon)::before{content:"";display:inline-block;width:26px;height:2px;background:var(--teal);vertical-align:middle;margin-right:.6rem}
+  h1{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(2.7rem,6.2vw,4.6rem);
+    line-height:1.02;letter-spacing:-.015em;margin:0 0 1.3rem;font-weight:800;
+  }
+  h1 .hl{color:var(--teal)}
+  h1 .hl2{color:var(--cyan)}
+  .lede{font-size:1.16rem;color:var(--muted);max-width:36rem;margin:0 0 1.6rem}
+  .lede strong{color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 2rem;padding:0;list-style:none}
+  .chips li{border:1px solid var(--line-strong);background:rgba(13,42,71,.65);color:#cfe9f4;border-radius:999px;padding:.42rem .85rem;font-size:.88rem;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;min-height:50px;
+    padding:.75rem 1.35rem;border-radius:14px;font-weight:700;font-size:1rem;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--teal);color:#04241f}
+  .btn-primary:hover{background:#5eead4}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
 
-        .logo-container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            padding: 1rem;
-            height: 100px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-        .logo-container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-        .logo-container img {
-            max-height: 60px;
-            max-width: 100%;
-            object-fit: contain;
-        }
+  .hero-art{position:relative}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .drone-bob{animation:bob 4.5s ease-in-out infinite;transform-origin:center}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .arc{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linecap:round;opacity:0;animation:arcfade 3s ease-out infinite}
+  .arc.a2{animation-delay:1s}
+  .arc.a3{animation-delay:2s}
+  @keyframes arcfade{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+  .beam-sweep{transform-origin:300px 118px;animation:sweep 7s ease-in-out infinite}
+  @keyframes sweep{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+  .dash-move{stroke-dasharray:7 8;animation:dashmove 1.4s linear infinite}
+  @keyframes dashmove{to{stroke-dashoffset:-30}}
+  .blink{animation:blink 2.2s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
-        /* Research Area Icons */
-        .research-icon {
-            width: 80px;
-            height: 80px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  .stats{
+    margin-top:3.2rem;display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(13,42,71,.75),rgba(10,33,56,.75));
+    overflow:hidden;
+  }
+  .stat{padding:1.4rem 1.5rem}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat .num{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;font-weight:800;line-height:1;color:var(--teal)}
+  .stat .num span{color:var(--cyan)}
+  .stat p{margin:.5rem 0 0;color:var(--muted);font-size:.93rem;line-height:1.45}
 
-        .uav-icon-svg {
-            width: 60px;
-            height: 60px;
-            animation: uavHover 3s ease-in-out infinite;
-        }
+  /* Sections */
+  section{padding:4.2rem 0}
+  .sec-head{max-width:44rem;margin-bottom:2.4rem}
+  .sec-head h2{
+    font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);
+    line-height:1.12;margin:0 0 .7rem;font-weight:800;letter-spacing:-.01em;
+  }
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+  .sec-head h2,.contact-card h2{display:flex;align-items:center;gap:.85rem}
+  .sec-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;border:1px solid rgba(45,212,191,.35);background:rgba(45,212,191,.09);color:var(--teal)}
+  .sec-icon svg{width:23px;height:23px}
+  .fact-card h3{display:flex;align-items:center;gap:.6rem}
+  .fact-card h3 .sec-icon{width:34px;height:34px;border-radius:10px}
+  .fact-card h3 .sec-icon svg{width:18px;height:18px}
+  .role .sec-icon{width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-right:.55rem}
+  .role .sec-icon svg{width:16px;height:16px}
 
-        @keyframes uavHover {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:start}
+  .about-grid p{color:var(--muted);margin:0 0 1.1rem;font-size:1.06rem}
+  .about-grid p strong{color:var(--text)}
+  .fact-card{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    padding:1.6rem;
+  }
+  .fact-card h3{margin:0 0 1.1rem;font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem}
+  .fact-card dl{margin:0;display:grid;gap:1rem}
+  .fact-card dt{font-family:"JetBrains Mono",monospace;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .fact-card dd{margin:.15rem 0 0;font-weight:600;color:var(--text);line-height:1.45}
+  .fact-card dd span{color:var(--muted);font-weight:500}
 
-        .satellite-icon-svg {
-            width: 50px;
-            height: 50px;
-            animation: satellitePulse 2s ease-in-out infinite;
-        }
+  /* Research bento */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(13,42,71,.85),rgba(10,33,56,.85));
+    padding:1.6rem;position:relative;overflow:hidden;
+  }
+  .card:hover{border-color:var(--line-strong)}
+  .card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:.9rem 0 .55rem;line-height:1.2}
+  .card p{color:var(--muted);margin:0;font-size:.99rem}
+  .card .icon{width:46px;height:46px;border-radius:13px;background:rgba(45,212,191,.12);display:grid;place-items:center;color:var(--teal)}
+  .card .icon svg{width:26px;height:26px}
+  .span-3{grid-column:span 3}
+  .span-2{grid-column:span 2}
+  .span-4{grid-column:span 4}
+  .bars{margin-top:1.3rem;display:grid;gap:.85rem}
+  .bar-row{display:grid;grid-template-columns:4.6rem 1fr 4.2rem;align-items:center;gap:.8rem;font-size:.9rem}
+  .bar-row .lab{color:var(--muted);font-weight:600}
+  .bar-row .val{font-family:"JetBrains Mono",monospace;color:var(--teal);font-weight:700;text-align:right}
+  .track{height:10px;border-radius:99px;background:rgba(125,211,252,.14);overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--teal));animation:growbar 1.2s ease .2s both}
+  .fill.w90{width:90%}
+  .fill.w100{width:99%}
+  @keyframes growbar{from{width:0}}
+  .big-nums{display:flex;gap:2rem;margin-top:1.3rem;flex-wrap:wrap}
+  .big-nums .n{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--teal);line-height:1}
+  .big-nums .t{color:var(--muted);font-size:.88rem;margin-top:.35rem;max-width:11rem;line-height:1.4}
+  .card .note{margin-top:1rem;font-size:.86rem;color:var(--faint)}
 
-        @keyframes satellitePulse {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.5)); }
-            50% { transform: scale(1.05); filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.8)); }
-        }
-        /* Machine Learning Icon Animation */
-.ml-icon-svg {
-    width: 60px;
-    height: 60px;
-    animation: mlPulse 4s ease-in-out infinite;
-}
+  /* Demo */
+  .demo{
+    margin-top:1.1rem;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,#081f36,#061728);overflow:hidden;
+  }
+  .demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 1.6rem 0}
+  .demo-head h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem;margin:0}
+  .demo-head p{color:var(--muted);margin:.3rem 0 0;max-width:34rem;font-size:.97rem}
+  .demo-stage{padding:.6rem 1rem 0}
+  .demo-stage svg{width:100%;height:auto;display:block}
+  .demo-foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1rem 1.6rem 1.5rem}
+  .status{
+    display:inline-flex;align-items:center;gap:.6rem;font-weight:700;
+    border:1px solid var(--line-strong);border-radius:999px;padding:.5rem 1rem;background:rgba(13,42,71,.7);
+  }
+  .status .sdot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none}
+  .status.warn .sdot{background:var(--amber)}
+  .status.switched .sdot{background:var(--cyan)}
+  .demo-foot .hint{color:var(--faint);font-size:.9rem}
 
-@keyframes mlPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
+  /* Publications */
+  .pub-list{border-top:1px solid var(--line)}
+  .pub{
+    display:grid;grid-template-columns:5.2rem 1fr auto;gap:1.4rem;align-items:baseline;
+    padding:1.35rem .4rem;border-bottom:1px solid var(--line);
+  }
+  .pub:hover{background:rgba(56,189,248,.05)}
+  .pub .year{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--cyan);font-size:1rem}
+  .pub h3{margin:0;font-size:1.12rem;line-height:1.4;font-weight:600}
+  .pub .venue{color:var(--faint);font-size:.92rem;white-space:nowrap;font-weight:600}
+  .pub-links{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.8rem}
 
-/* 5G/6G Network Icon Animation */
-.network-icon-svg {
-    width: 60px;
-    height: 60px;
-    animation: towerPulse 3s ease-in-out infinite;
-}
+  /* Timeline */
+  .timeline{position:relative;margin:0;padding:0;list-style:none;max-width:52rem}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--teal),rgba(56,189,248,.15))}
+  .timeline li{position:relative;padding:0 0 2.2rem 3rem}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline .node{
+    position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--teal);
+  }
+  .timeline li.now .node{background:var(--teal);box-shadow:0 0 0 6px rgba(45,212,191,.18)}
+  .timeline .when{font-family:"JetBrains Mono",monospace;font-size:.84rem;color:var(--cyan);font-weight:700}
+  .timeline h3{margin:.25rem 0 .35rem;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;line-height:1.25}
+  .timeline p{margin:0;color:var(--muted);max-width:40rem}
 
-@keyframes towerPulse {
-    0%, 100% { filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.3)); }
-    50% { filter: drop-shadow(0 0 15px rgba(249, 115, 22, 0.6)); }
-}
-    </style>
-<base target="_blank">
+  /* Contact */
+  .contact-card{
+    border:1px solid var(--line-strong);border-radius:26px;
+    background:
+      radial-gradient(600px 300px at 90% 0%,rgba(45,212,191,.18),transparent 60%),
+      linear-gradient(180deg,var(--panel-2),var(--panel));
+    padding:3rem;text-align:left;
+  }
+  .contact-card h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.1;margin:0 0 1rem;max-width:38rem}
+  .contact-card p{color:var(--muted);max-width:36rem;margin:0 0 2rem;font-size:1.06rem}
+  .profile-links{display:flex;flex-wrap:wrap;gap:.8rem}
+  footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;color:var(--faint);font-size:.92rem}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:center}
+  footer a{color:var(--muted);text-decoration:none;font-weight:600;padding:.4rem 0;display:inline-block}
+  footer a:hover{color:var(--teal)}
+
+  /* Portfolio Assistant */
+  .ask-tabs{display:flex;flex-wrap:wrap;gap:.7rem;margin:0 0 1.4rem}
+  .ask-tab{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:.85rem 1.5rem;border:1px solid var(--line-strong);background:transparent;color:var(--text)}
+  .ask-tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#04241f}
+  .ask-tab:focus-visible,.chip:focus-visible,.ask-btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .chat-card{border:1px solid var(--line-strong);border-radius:26px;background:linear-gradient(180deg,rgba(13,42,71,.55),rgba(7,26,46,.65));padding:1.6rem}
+  .chat-log{display:flex;flex-direction:column;gap:1rem;margin-bottom:1.4rem}
+  .bubble{max-width:88%;padding:1.1rem 1.3rem;border-radius:20px;line-height:1.55;white-space:pre-line}
+  .bubble.assistant{background:var(--panel-2);color:var(--text);border-bottom-left-radius:6px;align-self:flex-start}
+  .bubble.visitor{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#04241f;font-weight:600;border-bottom-right-radius:6px;align-self:flex-end}
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem;margin:0 0 1.4rem}
+  .chip{font:inherit;cursor:pointer;border-radius:999px;padding:.7rem 1.2rem;background:rgba(45,212,191,.06);color:var(--teal);border:1.5px dashed rgba(45,212,191,.55);text-align:left}
+  .chip:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(56,189,248,.08)}
+  .ask-label{display:block;font-weight:700;margin:0 0 .5rem}
+  .ask-input,.ask-textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--text);background:rgba(2,6,23,.6);border:1px solid var(--line-strong);border-radius:16px;padding:1rem 1.2rem;margin:0 0 1rem}
+  .ask-input::placeholder,.ask-textarea::placeholder{color:var(--faint)}
+  .ask-textarea{min-height:9rem;resize:vertical}
+  .ask-btn{width:100%;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;border:none;border-radius:16px;padding:1.05rem;background:linear-gradient(135deg,var(--teal),var(--cyan));color:#04241f}
+  .ask-btn:hover{filter:brightness(1.08)}
+  .ask-note{color:var(--faint);font-size:.9rem;margin:1rem 0 0}
+  [hidden]{display:none!important}
+  @media (max-width:620px){.chat-card{padding:1.1rem}.bubble{max-width:96%}.ask-tab{flex:1}}
+
+  /* Content is visible by default; no scroll state can hide a section. */
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:2.2rem}
+    .hero-art{max-width:560px}
+    .about-grid{grid-template-columns:1fr;gap:2rem}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .span-3,.span-4{grid-column:span 6}
+    .span-2{grid-column:span 3}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    .hero{padding:2.8rem 0 2.4rem}
+    section{padding:3rem 0}
+    .nav-inner{flex-direction:column;align-items:flex-start;gap:.1rem;padding:.55rem 0}
+    .brand{min-height:36px}
+    nav.links{width:100%;justify-content:space-between;flex-wrap:nowrap}
+    nav.links a{padding:.55rem .3rem;font-size:.86rem}
+    .brand small{display:none}
+    .span-2{grid-column:span 6}
+    .pub{grid-template-columns:3.6rem 1fr;gap:.9rem}
+    .pub .venue{grid-column:2;white-space:normal}
+    .contact-card{padding:2rem 1.4rem}
+    .stat{padding:1.1rem 1.15rem}
+    .stat .num{font-size:1.7rem}
+    .bar-row{grid-template-columns:3.8rem 1fr 3.6rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .drone-bob,.beam-sweep,.arc,.dash-move,.blink,.brand .dot{animation:none}
+    .arc{opacity:.7}
+    .fill{animation:none}
+    .btn:hover{transform:none}
+  }
+</style>
 </head>
-<body class="gradient-bg min-h-screen">
+<body>
 
-    <!-- Floating Particles -->
-    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
-
-    <!-- Communication Link Between UAVs -->
-
-    <!-- Animated UAVs - Realistic Quadcopter Drones (Only 2 UAVs) with 5G -->
-    <!-- UAV 1 - Large Professional Drone with 5G Transmission -->
-    <div class="uav uav-float-1" style="top: 15%;">
-        <svg class="uav-svg" viewBox="0 0 120 120">
-            <defs>
-                <!-- Gradients -->
-                <linearGradient id="bodyGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#374151"/>
-                    <stop offset="50%" style="stop-color:#1f2937"/>
-                    <stop offset="100%" style="stop-color:#111827"/>
-                </linearGradient>
-                <linearGradient id="armGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" style="stop-color:#4b5563"/>
-                    <stop offset="100%" style="stop-color:#1f2937"/>
-                </linearGradient>
-                <linearGradient id="motorGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#6b7280"/>
-                    <stop offset="100%" style="stop-color:#374151"/>
-                </linearGradient>
-                <radialGradient id="propGrad1">
-                    <stop offset="0%" style="stop-color:rgba(147,197,253,0.9)"/>
-                    <stop offset="50%" style="stop-color:rgba(59,130,246,0.5)"/>
-                    <stop offset="100%" style="stop-color:rgba(59,130,246,0)"/>
-                </radialGradient>
-                <linearGradient id="camGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#1f2937"/>
-                    <stop offset="100%" style="stop-color:#000000"/>
-                </linearGradient>
-                <filter id="shadow1" x="-50%" y="-50%" width="200%" height="200%">
-                    <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="rgba(0,0,0,0.5)"/>
-                </filter>
-                <filter id="glowBlue" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                    <feMerge>
-                        <feMergeNode in="coloredBlur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
-            </defs>
-            
-            <!-- Shadow underneath -->
-            <ellipse cx="60" cy="105" rx="35" ry="8" fill="rgba(0,0,0,0.3)" filter="url(#shadow1)"/>
-            
-            <!-- Landing gear legs -->
-            <line x1="45" y1="70" x2="40" y2="95" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
-            <line x1="75" y1="70" x2="80" y2="95" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
-            <line x1="42" y1="92" x2="78" y2="92" stroke="#4b5563" stroke-width="2" stroke-linecap="round"/>
-            
-            <!-- Arms (X configuration) -->
-            <g transform="translate(60,60)">
-                <!-- Arm 1 (front-right) -->
-                <rect x="0" y="-6" width="45" height="12" rx="3" fill="url(#armGrad1)" transform="rotate(45)"/>
-                <!-- Arm 2 (front-left) -->
-                <rect x="0" y="-6" width="45" height="12" rx="3" fill="url(#armGrad1)" transform="rotate(-45)"/>
-                <!-- Arm 3 (back-left) -->
-                <rect x="-45" y="-6" width="45" height="12" rx="3" fill="url(#armGrad1)" transform="rotate(45)"/>
-                <!-- Arm 4 (back-right) -->
-                <rect x="-45" y="-6" width="45" height="12" rx="3" fill="url(#armGrad1)" transform="rotate(-45)"/>
-            </g>
-            
-            <!-- Motor housings -->
-            <circle cx="92" cy="32" r="10" fill="url(#motorGrad1)" stroke="#6b7280" stroke-width="1"/>
-            <circle cx="92" cy="88" r="10" fill="url(#motorGrad1)" stroke="#6b7280" stroke-width="1"/>
-            <circle cx="28" cy="32" r="10" fill="url(#motorGrad1)" stroke="#6b7280" stroke-width="1"/>
-            <circle cx="28" cy="88" r="10" fill="url(#motorGrad1)" stroke="#6b7280" stroke-width="1"/>
-            
-            <!-- LED Navigation Lights (Positioned on arms, not motors) -->
-            <circle cx="85" cy="25" r="2.5" fill="#ef4444" class="led-red" filter="url(#glowBlue)"/>
-            <circle cx="35" cy="25" r="2.5" fill="#22c55e" class="led-green" filter="url(#glowBlue)"/>
-            <circle cx="85" cy="95" r="2" fill="#fbbf24" opacity="0.6"/>
-            <circle cx="35" cy="95" r="2" fill="#fbbf24" opacity="0.6"/>
-            
-            <!-- Propellers - NOW CENTERED ON MOTORS -->
-            <g class="propeller-blur">
-                <ellipse cx="92" cy="32" rx="22" ry="4" fill="url(#propGrad1)" opacity="0.8"/>
-                <ellipse cx="92" cy="32" rx="4" ry="22" fill="url(#propGrad1)" opacity="0.6"/>
-            </g>
-            <g class="propeller-blur" style="animation-delay: 0.02s;">
-                <ellipse cx="92" cy="88" rx="22" ry="4" fill="url(#propGrad1)" opacity="0.8"/>
-                <ellipse cx="92" cy="88" rx="4" ry="22" fill="url(#propGrad1)" opacity="0.6"/>
-            </g>
-            <g class="propeller-blur" style="animation-delay: 0.01s;">
-                <ellipse cx="28" cy="32" rx="22" ry="4" fill="url(#propGrad1)" opacity="0.8"/>
-                <ellipse cx="28" cy="32" rx="4" ry="22" fill="url(#propGrad1)" opacity="0.6"/>
-            </g>
-            <g class="propeller-blur" style="animation-delay: 0.03s;">
-                <ellipse cx="28" cy="88" rx="22" ry="4" fill="url(#propGrad1)" opacity="0.8"/>
-                <ellipse cx="28" cy="88" rx="4" ry="22" fill="url(#propGrad1)" opacity="0.6"/>
-            </g>
-            
-            <!-- Main body -->
-            <ellipse cx="60" cy="60" rx="22" ry="18" fill="url(#bodyGrad1)" stroke="#4b5563" stroke-width="1"/>
-            
-            <!-- Body detail lines -->
-            <line x1="48" y1="60" x2="72" y2="60" stroke="#6b7280" stroke-width="1" opacity="0.5"/>
-            <line x1="60" y1="48" x2="60" y2="72" stroke="#6b7280" stroke-width="1" opacity="0.5"/>
-            
-            <!-- Top sensor dome -->
-            <circle cx="60" cy="55" r="6" fill="#1f2937" stroke="#4b5563" stroke-width="1"/>
-            <circle cx="60" cy="53" r="3" fill="#3b82f6" opacity="0.8"/>
-            
-            <!-- 5G Antenna Array -->
-            <g transform="translate(60, 42)">
-                <line x1="-8" y1="0" x2="-8" y2="-8" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
-                <line x1="0" y1="0" x2="0" y2="-10" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
-                <line x1="8" y1="0" x2="8" y2="-8" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="-8" cy="-8" r="2" fill="#22d3ee" filter="drop-shadow(0 0 4px #22d3ee)"/>
-                <circle cx="0" cy="-10" r="2.5" fill="#22d3ee" filter="drop-shadow(0 0 5px #22d3ee)"/>
-                <circle cx="8" cy="-8" r="2" fill="#22d3ee" filter="drop-shadow(0 0 4px #22d3ee)"/>
-            </g>
-            
-            <!-- 5G Badge on Body -->
-            <rect x="52" y="62" width="16" height="10" rx="2" fill="url(#5gGrad)" opacity="0.9"/>
-            <text x="60" y="69" text-anchor="middle" fill="white" font-size="6" font-weight="bold" font-family="Arial">5G</text>
-            
-            <!-- Camera gimbal underneath -->
-            <g transform="translate(60, 78)">
-                <!-- Gimbal mount -->
-                <rect x="-8" y="-4" width="16" height="8" rx="2" fill="#374151"/>
-                <!-- Camera housing -->
-                <ellipse cx="0" cy="8" rx="10" ry="8" fill="url(#camGrad1)" stroke="#4b5563" stroke-width="1"/>
-                <!-- Camera lens -->
-                <circle cx="0" cy="8" r="5" fill="#0f172a" stroke="#1f2937" stroke-width="2"/>
-                <circle cx="0" cy="8" r="3" fill="#1e3a5f" opacity="0.8"/>
-                <circle cx="1" cy="7" r="1.5" fill="rgba(255,255,255,0.3)"/>
-            </g>
-            
-            <!-- Status LED on body -->
-            <circle cx="60" cy="45" r="2" fill="#3b82f6" opacity="0.8">
-                <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            
-            <defs>
-                <linearGradient id="5gGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#06b6d4"/>
-                    <stop offset="100%" style="stop-color:#3b82f6"/>
-                </linearGradient>
-            </defs>
-        </svg>
-        
-        <!-- 5G Signal Transmission Container -->
-        <div class="uav-5g-container">
-            <!-- 5G Badge -->
-            <div class="badge-5g" style="top: 35%; left: 50%; transform: translateX(-50%);">5G</div>
-            
-            <!-- 5G Signal Waves -->
-            <div class="signal-5g-wave" style="top: 30%; left: 50%;"></div>
-            <div class="signal-5g-wave" style="top: 30%; left: 50%;"></div>
-            <div class="signal-5g-wave" style="top: 30%; left: 50%;"></div>
-            <div class="signal-5g-wave" style="top: 30%; left: 50%;"></div>
-            
-            <!-- 5G Beam -->
-            <div class="uav-5g-beam" style="top: 20%; left: 48%; height: 60px; transform: rotate(-15deg);"></div>
-            <div class="uav-5g-beam" style="top: 20%; left: 52%; height: 60px; transform: rotate(15deg);"></div>
-            
-            <!-- Data Particles -->
-            <div class="data-particle" style="top: 30%; left: 45%; animation-delay: 0s;"></div>
-            <div class="data-particle" style="top: 30%; left: 55%; animation-delay: 0.5s;"></div>
-            <div class="data-particle" style="top: 30%; left: 50%; animation-delay: 1s;"></div>
-            <div class="data-particle" style="top: 30%; left: 47%; animation-delay: 1.5s;"></div>
-        </div>
-        
-        <!-- Wireless Signal Emanating from UAV -->
-        <div class="uav-signal">
-            <div class="uav-comm-wave"></div>
-            <div class="uav-comm-wave"></div>
-            <div class="uav-comm-wave"></div>
-        </div>
-    </div>
-
-    <!-- UAV 2 - Medium Size Drone with 5G Transmission -->
-    <div class="uav uav-float-2" style="top: 45%; width: 100px; height: 100px;">
-        <svg class="uav-svg" viewBox="0 0 100 100">
-            <defs>
-                <linearGradient id="bodyGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#1e3a5f"/>
-                    <stop offset="50%" style="stop-color:#0f172a"/>
-                    <stop offset="100%" style="stop-color:#020617"/>
-                </linearGradient>
-                <linearGradient id="armGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" style="stop-color:#3b82f6"/>
-                    <stop offset="100%" style="stop-color:#1d4ed8"/>
-                </linearGradient>
-                <radialGradient id="propGrad2">
-                    <stop offset="0%" style="stop-color:rgba(96,165,250,0.8)"/>
-                    <stop offset="100%" style="stop-color:rgba(59,130,246,0)"/>
-                </radialGradient>
-                <linearGradient id="5gGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#22d3ee"/>
-                    <stop offset="100%" style="stop-color:#06b6d4"/>
-                </linearGradient>
-            </defs>
-            
-            <!-- Shadow -->
-            <ellipse cx="50" cy="88" rx="28" ry="6" fill="rgba(0,0,0,0.25)"/>
-            
-            <!-- Arms -->
-            <g transform="translate(50,50)">
-                <rect x="0" y="-4" width="38" height="8" rx="2" fill="url(#armGrad2)" transform="rotate(45)"/>
-                <rect x="0" y="-4" width="38" height="8" rx="2" fill="url(#armGrad2)" transform="rotate(-45)"/>
-                <rect x="-38" y="-4" width="38" height="8" rx="2" fill="url(#armGrad2)" transform="rotate(45)"/>
-                <rect x="-38" y="-4" width="38" height="8" rx="2" fill="url(#armGrad2)" transform="rotate(-45)"/>
-            </g>
-            
-            <!-- Motors -->
-            <circle cx="77" cy="27" r="7" fill="#374151" stroke="#4b5563" stroke-width="1"/>
-            <circle cx="77" cy="73" r="7" fill="#374151" stroke="#4b5563" stroke-width="1"/>
-            <circle cx="23" cy="27" r="7" fill="#374151" stroke="#4b5563" stroke-width="1"/>
-            <circle cx="23" cy="73" r="7" fill="#374151" stroke="#4b5563" stroke-width="1"/>
-            
-            <!-- LEDs (Positioned on arms) -->
-            <circle cx="71" cy="21" r="2" fill="#ef4444" class="led-red"/>
-            <circle cx="29" cy="21" r="2" fill="#22c55e" class="led-green"/>
-            
-            <!-- Propellers - CENTERED ON MOTORS -->
-            <g class="propeller-blur">
-                <ellipse cx="77" cy="27" rx="18" ry="3.5" fill="url(#propGrad2)" opacity="0.7"/>
-                <ellipse cx="77" cy="27" rx="3.5" ry="18" fill="url(#propGrad2)" opacity="0.5"/>
-            </g>
-            <g class="propeller-blur" style="animation-delay: 0.015s;">
-                <ellipse cx="77" cy="73" rx="18" ry="3.5" fill="url(#propGrad2)" opacity="0.7"/>
-                <ellipse cx="77" cy="73" rx="3.5" ry="18" fill="url(#propGrad2)" opacity="0.5"/>
-            </g>
-            <g class="propeller-blur" style="animation-delay: 0.005s;">
-                <ellipse cx="23" cy="27" rx="18" ry="3.5" fill="url(#propGrad2)" opacity="0.7"/>
-                <ellipse cx="23" cy="27" rx="3.5" ry="18" fill="url(#propGrad2)" opacity="0.5"/>
-            </g>
-            <g class="propeller-blur" style="animation-delay: 0.025s;">
-                <ellipse cx="23" cy="73" rx="18" ry="3.5" fill="url(#propGrad2)" opacity="0.7"/>
-                <ellipse cx="23" cy="73" rx="3.5" ry="18" fill="url(#propGrad2)" opacity="0.5"/>
-            </g>
-            
-            <!-- Body -->
-            <ellipse cx="50" cy="50" rx="18" ry="14" fill="url(#bodyGrad2)" stroke="#3b82f6" stroke-width="1"/>
-            
-            <!-- Top detail -->
-            <circle cx="50" cy="46" r="4" fill="#0f172a" stroke="#3b82f6" stroke-width="1"/>
-            <circle cx="50" cy="45" r="2" fill="#60a5fa" opacity="0.9"/>
-            
-            <!-- 5G Antenna -->
-            <line x1="50" y1="36" x2="50" y2="28" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
-            <line x1="45" y1="36" x2="42" y2="30" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="55" y1="36" x2="58" y2="30" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="50" cy="28" r="3" fill="#22d3ee" filter="drop-shadow(0 0 4px #22d3ee)"/>
-            <circle cx="42" cy="30" r="2" fill="#22d3ee" filter="drop-shadow(0 0 3px #22d3ee)"/>
-            <circle cx="58" cy="30" r="2" fill="#22d3ee" filter="drop-shadow(0 0 3px #22d3ee)"/>
-            
-            <!-- 5G Badge -->
-            <rect x="44" y="52" width="12" height="8" rx="2" fill="url(#5gGrad2)" opacity="0.9"/>
-            <text x="50" y="58" text-anchor="middle" fill="white" font-size="5" font-weight="bold" font-family="Arial">5G</text>
-            
-            <!-- Camera -->
-            <g transform="translate(50, 65)">
-                <rect x="-6" y="-3" width="12" height="6" rx="1" fill="#374151"/>
-                <circle cx="0" cy="5" r="6" fill="#1f2937" stroke="#4b5563" stroke-width="1"/>
-                <circle cx="0" cy="5" r="3.5" fill="#0f172a"/>
-                <circle cx="0" cy="5" r="2" fill="#1e3a5f"/>
-            </g>
-            
-            <!-- Status light -->
-            <circle cx="50" cy="38" r="1.5" fill="#3b82f6">
-                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
-            </circle>
-        </svg>
-        
-        <!-- 5G Signal Transmission Container -->
-        <div class="uav-5g-container">
-            <!-- 5G Badge -->
-            <div class="badge-5g" style="top: 40%; left: 50%; transform: translateX(-50%); font-size: 7px; padding: 1px 3px;">5G</div>
-            
-            <!-- 5G Signal Waves -->
-            <div class="signal-5g-wave" style="top: 25%; left: 50%; width: 25px; height: 25px;"></div>
-            <div class="signal-5g-wave" style="top: 25%; left: 50%; width: 40px; height: 40px;"></div>
-            <div class="signal-5g-wave" style="top: 25%; left: 50%; width: 55px; height: 55px;"></div>
-            
-            <!-- 5G Beam -->
-            <div class="uav-5g-beam" style="top: 15%; left: 50%; height: 50px; width: 3px;"></div>
-            
-            <!-- Data Particles -->
-            <div class="data-particle" style="top: 25%; left: 48%; animation-delay: 0.2s;"></div>
-            <div class="data-particle" style="top: 25%; left: 52%; animation-delay: 0.7s;"></div>
-            <div class="data-particle" style="top: 25%; left: 50%; animation-delay: 1.2s;"></div>
-        </div>
-        
-        <!-- Wireless Signal Emanating from UAV -->
-        <div class="uav-signal">
-            <div class="uav-comm-wave"></div>
-            <div class="uav-comm-wave"></div>
-            <div class="uav-comm-wave"></div>
-        </div>
-    </div>
-
-    <!-- Animated Satellites -->
-    <div class="satellite satellite-orbit-1" style="top: 10%; left: 10%;">
-        <div class="satellite-panel left"></div>
-        <div class="satellite-body"></div>
-        <div class="satellite-panel right"></div>
-        <div class="satellite-dish"></div>
-        <div class="satellite-signal">
-            <div class="signal-wave"></div>
-            <div class="signal-wave"></div>
-            <div class="signal-wave"></div>
-        </div>
-    </div>
-
-    <div class="satellite satellite-orbit-2" style="top: 60%; left: 80%;">
-        <div class="satellite-panel left"></div>
-        <div class="satellite-body"></div>
-        <div class="satellite-panel right"></div>
-        <div class="satellite-dish"></div>
-        <div class="satellite-signal">
-            <div class="signal-wave"></div>
-            <div class="signal-wave"></div>
-            <div class="signal-wave"></div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">IA</div>
-                    <span class="font-display font-bold text-xl text-white">Iftikhar Ahmad</span>
-                </div>
-                
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Home</a>
-                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">About</a>
-                    <a href="#experience" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Experience</a>
-                    <a href="#research" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Research</a>
-                    <a href="#skills" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Skills</a>
-                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition">Contact</a>
-                </div>
-
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="w-8 h-8 rounded-full glass flex items-center justify-center hover:bg-blue-500/20 transition" title="Google Scholar">
-                        <svg class="w-4 h-4 text-gray-300" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0Z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/iftikhar-ahmad1/" target="_blank" class="w-8 h-8 rounded-full glass flex items-center justify-center hover:bg-blue-500/20 transition" title="LinkedIn">
-                        <svg class="w-4 h-4 text-gray-300" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                    </a>
-                </div>
-
-                <button id="mobile-menu-btn" class="md:hidden text-white p-2">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-64 glass z-50 p-6 md:hidden">
-            <button id="close-menu" class="absolute top-4 right-4 text-white">
-                <i data-lucide="x" class="w-6 h-6"></i>
-            </button>
-            <div class="flex flex-col space-y-6 mt-12">
-                <a href="#home" class="text-lg font-medium text-white">Home</a>
-                <a href="#about" class="text-lg font-medium text-gray-300">About</a>
-                <a href="#experience" class="text-lg font-medium text-gray-300">Experience</a>
-                <a href="#research" class="text-lg font-medium text-gray-300">Research</a>
-                <a href="#skills" class="text-lg font-medium text-gray-300">Skills</a>
-                <a href="#contact" class="text-lg font-medium text-gray-300">Contact</a>
-                <div class="pt-4 border-t border-white/10 flex gap-4">
-                    <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="text-gray-400 hover:text-white">Google Scholar</a>
-                    <a href="https://www.linkedin.com/in/iftikhar-ahmad1/" target="_blank" class="text-gray-400 hover:text-white">LinkedIn</a>
-                </div>
-            </div>
-        </div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Dr Iftikhar Ahmad, back to top">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Dr Iftikhar Ahmad<small>University of Glasgow</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="role has-icon"><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>Postdoctoral Research Associate, University of Glasgow</p>
+          <h1>I teach drones to <span class="hl">see</span> the <span class="hl2">network</span>.</h1>
+          <p class="lede">I am <strong>Dr Iftikhar Ahmad</strong>. My work puts UAVs in the sky as flying base stations for 5G and 6G, then uses machine learning and computer vision so they can predict where the signal needs to go, and what is about to block it.</p>
+          <ul class="chips" aria-label="Credentials">
+            <li>AFHEA</li>
+            <li>Global Talent, endorsed by the Royal Academy of Engineering</li>
+            <li>IEEE ComSoc and AESS</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#research">See the research</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/iftikhar-ahmad1" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
         </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="reveal active">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6 border border-blue-500/30">
-                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                    <span class="text-sm font-medium text-blue-400">Endorsed Global Talent - Royal Academy of Engineering, UK</span>
-                </div>
-                
-                <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-                    Dr. Iftikhar <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Ahmad, AFHEA</span>
-                </h1>
-                
-                <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-3xl mx-auto font-light">
-                    Research Fellow in Satellite Navigation · Ph.D. in UAV-Assisted 5G Communications · Machine Learning Expert
-                </p>
-                
-                <div class="flex flex-wrap justify-center gap-4 mb-12">
-                    <a href="#contact" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-blue-500/25 transition transform hover:scale-105">
-                        Get in Touch
-                    </a>
-                    <a href="#research" class="px-8 py-4 glass rounded-full font-semibold text-white hover:bg-white/10 transition border border-white/20">
-                        View Research
-                    </a>
-                    <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="px-8 py-4 glass rounded-full font-semibold text-white hover:bg-white/10 transition border border-white/20 flex items-center gap-2">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0Z"/>
-                        </svg>
-                        Google Scholar
-                    </a>
-                </div>
-
-                <!-- Stats -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-16">
-                    <div class="glass-card rounded-2xl p-6 text-center">
-                       <div class="stat-number text-3xl font-bold mb-2" data-target="13+">0</div>
-                        <div class="text-sm text-gray-400">Publications</div>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 text-center">
-                        <div class="stat-number text-3xl font-bold mb-2" data-target="5+">0</div>
-                        <div class="text-sm text-gray-400">Years Experience</div>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 text-center">
-                        <div class="stat-number text-3xl font-bold mb-2" data-target="1">0</div>
-                        <div class="text-sm text-gray-400">Research Grants</div>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 text-center">
-                        <div class="stat-number text-3xl font-bold mb-2" data-target="5+">0</div>
-                        <div class="text-sm text-gray-400"> Students Supervised</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400"></i>
-        </div>
-    </section>
-
-    <!-- About Section with Photo -->
-    <section id="about" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="reveal order-2 md:order-1">
-                    <h2 class="font-display text-4xl font-bold text-white mb-6">Professional Summary</h2>
-                     <div class="space-y-4 text-gray-300 leading-relaxed text-justify">
-                        <p>
-                            Motivated and results-driven researcher and academic with a Ph.D. in UAV-Assisted 5G and Beyond Wireless Communication from the University of Glasgow, United Kingdom. Endorsed as a <strong class="text-blue-400">Global Talent by the Royal Academy of Engineering</strong>.
-                        </p>
-                        <p>
-                            Experienced in developing resilient communication systems, machine learning for wireless systems, UAV communication, 5G and beyond, satellite navigation, signal processing, RF sensing, and wireless body area networks (WBANs).
-                        </p>
-                        <p>
-                            Currently serving as a  <strong class="text-blue-400">Postdoctoral Research Fellow</strong> in Satellite Navigation at Cranfield University, leading innovative research projects funded by ESA and EPSRC.
-                        </p>
-                    </div>
-                    
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <span class="px-4 py-2 rounded-full glass text-sm text-blue-300 border border-blue-500/30">UAV Communications</span>
-                        <span class="px-4 py-2 rounded-full glass text-sm text-purple-300 border border-purple-500/30">Machine Learning</span>
-                         <span class="px-4 py-2 rounded-full glass text-sm text-brown-300 border border-brown-500/30">Data Analysis</span>
-                        <span class="px-4 py-2 rounded-full glass text-sm text-green-300 border border-green-500/30">Satellite Navigation</span>
-                        <span class="px-4 py-2 rounded-full glass text-sm text-orange-300 border border-orange-500/30">5G/6G Networks</span>
-                        <span class="px-4 py-2 rounded-full glass text-sm text-pink-300 border border-pink-500/30">RF Sensing</span>
-                    </div>
-
-                    <div class="mt-8 flex gap-4">
-                        <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="social-icon flex items-center gap-2 px-4 py-2 glass rounded-lg border border-white/10 hover:border-blue-500/50 text-sm text-gray-300 hover:text-white">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0Z"/>
-                            </svg>
-                            Google Scholar
-                        </a>
-                        <a href="https://www.linkedin.com/in/iftikhar-ahmad1/" target="_blank" class="social-icon flex items-center gap-2 px-4 py-2 glass rounded-lg border border-white/10 hover:border-blue-500/50 text-sm text-gray-300 hover:text-white">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                            LinkedIn
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="reveal order-1 md:order-2 flex flex-col items-center">
-                    <div class="relative">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur opacity-30"></div>
-                        <!-- Profile photo - update filename if different -->
-                        <img src="Pi7_Passport_Photo.jpeg" alt="Dr. Iftikhar Ahmad" class="profile-image relative w-64 h-80 object-cover rounded-2xl">
-                    </div>
-                    
-                  <div class="mt-6 glass-card rounded-xl p-4 w-full max-w-sm">
-    <h3 class="font-display text-lg font-bold text-white mb-3 text-center">Education</h3>
-    <div class="space-y-3">
-        <div class="flex items-center gap-3">
-            <img src="uofg1.jpg" alt="" class="w-8 h-8 object-contain rounded bg-white p-1">
-            <div class="text-left">
-                <p class="text-sm font-semibold text-white">Ph.D. Electronics & Electrical Eng.</p>
-                <p class="text-xs text-gray-400">University of Glasgow</p>
-            </div>
-        </div>
-        <div class="flex items-center gap-3">
-            <img src="comsats.jpg" alt="" class="w-8 h-8 object-contain rounded bg-white p-1">
-            <div class="text-left">
-                <p class="text-sm font-semibold text-white">MS Software Engineering (Research)</p>
-                <p class="text-xs text-gray-400">COMSATS University Islamabad, Pakistan</p>
-            </div>
-        </div>
-        <div class="flex items-center gap-3">
-            <img src="uom.jpg" alt="" class="w-8 h-8 object-contain rounded bg-white p-1">
-            <div class="text-left">
-                <p class="text-sm font-semibold text-white">BS Computer Science</p>
-                <p class="text-xs text-gray-400">University of Malakand, Pakistan</p>
-            </div>
-        </div>
-    </div>
-</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Research Focus Areas with UAV/Satellite Icons -->
-    <section class="py-16 relative bg-slate-900/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 reveal">
-                <h2 class="font-display text-3xl font-bold text-white mb-4">Research Focus Areas</h2>
-                <p class="text-gray-400">Core domains of expertise and ongoing investigations</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- UAV Communications -->
-                <div class="glass-card rounded-2xl p-6 text-center reveal">
-                    <div class="research-icon mx-auto mb-4">
-                        <svg class="uav-icon-svg" viewBox="0 0 60 60" fill="none">
-                            <!-- UAV Body -->
-                            <circle cx="30" cy="30" r="8" fill="url(#uavGrad)" filter="url(#glow)"/>
-                            <!-- Arms -->
-                            <rect x="28" y="5" width="4" height="20" rx="2" fill="#3b82f6"/>
-                            <rect x="28" y="35" width="4" height="20" rx="2" fill="#3b82f6"/>
-                            <rect x="5" y="28" width="20" height="4" rx="2" fill="#3b82f6"/>
-                            <rect x="35" y="28" width="20" height="4" rx="2" fill="#3b82f6"/>
-                            <!-- Propellers -->
-                            <ellipse cx="10" cy="15" rx="8" ry="2" fill="#60a5fa" opacity="0.8"/>
-                            <ellipse cx="50" cy="15" rx="8" ry="2" fill="#60a5fa" opacity="0.8"/>
-                            <ellipse cx="10" cy="45" rx="8" ry="2" fill="#60a5fa" opacity="0.8"/>
-                            <ellipse cx="50" cy="45" rx="8" ry="2" fill="#60a5fa" opacity="0.8"/>
-                            <!-- 5G Signal -->
-                            <circle cx="30" cy="20" r="3" fill="#22d3ee" opacity="0.8"/>
-                            <circle cx="30" cy="15" r="6" stroke="#22d3ee" stroke-width="1" fill="none" opacity="0.6"/>
-                            <circle cx="30" cy="15" r="10" stroke="#22d3ee" stroke-width="0.5" fill="none" opacity="0.4"/>
-                            <!-- Gradients -->
-                            <defs>
-                                <linearGradient id="uavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#3b82f6"/>
-                                    <stop offset="100%" style="stop-color:#1e40af"/>
-                                </linearGradient>
-                                <filter id="glow">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">UAV Communications</h3>
-                    <p class="text-sm text-gray-400">Drone-assisted 5G/6G networks, aerial base stations, and coverage optimization</p>
-                </div>
-
-                <!-- Satellite Navigation -->
-                <div class="glass-card rounded-2xl p-6 text-center reveal">
-                    <div class="research-icon mx-auto mb-4">
-                        <svg class="satellite-icon-svg" viewBox="0 0 50 50" fill="none">
-                            <!-- Solar Panels -->
-                            <rect x="2" y="18" width="16" height="14" rx="1" fill="#1e3a5f" stroke="#8b5cf6" stroke-width="1"/>
-                            <rect x="32" y="18" width="16" height="14" rx="1" fill="#1e3a5f" stroke="#8b5cf6" stroke-width="1"/>
-                            <!-- Panel Lines -->
-                            <line x1="6" y1="18" x2="6" y2="32" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5"/>
-                            <line x1="10" y1="18" x2="10" y2="32" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5"/>
-                            <line x1="14" y1="18" x2="14" y2="32" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5"/>
-                            <line x1="36" y1="18" x2="36" y2="32" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5"/>
-                            <line x1="40" y1="18" x2="40" y2="32" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5"/>
-                            <line x1="44" y1="18" x2="44" y2="32" stroke="#8b5cf6" stroke-width="0.5" opacity="0.5"/>
-                            <!-- Satellite Body -->
-                            <circle cx="25" cy="25" r="7" fill="url(#satGrad)" filter="url(#satGlow)"/>
-                            <!-- Dish -->
-                            <path d="M22 32 Q25 36 28 32" stroke="#6366f1" stroke-width="2" fill="none"/>
-                            <!-- Signal Waves -->
-                            <circle cx="25" cy="25" r="12" stroke="#8b5cf6" stroke-width="0.5" fill="none" opacity="0.5"/>
-                            <circle cx="25" cy="25" r="16" stroke="#8b5cf6" stroke-width="0.5" fill="none" opacity="0.3"/>
-                            <!-- Gradients -->
-                            <defs>
-                                <radialGradient id="satGrad" cx="30%" cy="30%">
-                                    <stop offset="0%" style="stop-color:#a78bfa"/>
-                                    <stop offset="100%" style="stop-color:#6366f1"/>
-                                </radialGradient>
-                                <filter id="satGlow">
-                                    <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Satellite Navigation</h3>
-                    <p class="text-sm text-gray-400">GNSS systems, PNT services, and next-generation satellite constellations</p>
-                </div>
-
-            
-               <!-- Machine Learning -->
-<div class="glass-card rounded-2xl p-6 text-center reveal">
-    <div class="research-icon mx-auto mb-4">
-        <svg class="ml-icon-svg" viewBox="0 0 60 60" fill="none">
-            <!-- Neural Network Nodes -->
-            <circle cx="30" cy="20" r="4" fill="url(#mlGrad1)" filter="url(#mlGlow)">
-                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="15" cy="35" r="4" fill="url(#mlGrad1)" filter="url(#mlGlow)">
-                <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" begin="0.5s"/>
-            </circle>
-            <circle cx="30" cy="35" r="4" fill="url(#mlGrad1)" filter="url(#mlGlow)">
-                <animate attributeName="opacity" values="0.9;1;0.9" dur="2s" repeatCount="indefinite" begin="0.25s"/>
-            </circle>
-            <circle cx="45" cy="35" r="4" fill="url(#mlGrad1)" filter="url(#mlGlow)">
-                <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite" begin="0.75s"/>
-            </circle>
-            <circle cx="22" cy="50" r="4" fill="url(#mlGrad1)" filter="url(#mlGlow)">
-                <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite" begin="0.3s"/>
-            </circle>
-            <circle cx="38" cy="50" r="4" fill="url(#mlGrad1)" filter="url(#mlGlow)">
-                <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite" begin="0.6s"/>
-            </circle>
-            
-            <!-- Neural Connections -->
-            <line x1="30" y1="20" x2="15" y2="35" stroke="#a855f7" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
-            </line>
-            <line x1="30" y1="20" x2="30" y2="35" stroke="#a855f7" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="0.2s"/>
-            </line>
-            <line x1="30" y1="20" x2="45" y2="35" stroke="#a855f7" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="0.4s"/>
-            </line>
-            <line x1="15" y1="35" x2="22" y2="50" stroke="#ec4899" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="0.1s"/>
-            </line>
-            <line x1="30" y1="35" x2="22" y2="50" stroke="#ec4899" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="0.3s"/>
-            </line>
-            <line x1="30" y1="35" x2="38" y2="50" stroke="#ec4899" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="0.5s"/>
-            </line>
-            <line x1="45" y1="35" x2="38" y2="50" stroke="#ec4899" stroke-width="1.5" opacity="0.6">
-                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="0.7s"/>
-            </line>
-            
-            <!-- Data Flow Particles -->
-            <circle cx="22" cy="28" r="1.5" fill="#f0abfc" opacity="0">
-                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
-                <animate attributeName="cy" values="20;35" dur="2s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="30" cy="28" r="1.5" fill="#f0abfc" opacity="0">
-                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="0.5s"/>
-                <animate attributeName="cy" values="20;35" dur="2s" repeatCount="indefinite" begin="0.5s"/>
-            </circle>
-            <circle cx="38" cy="28" r="1.5" fill="#f0abfc" opacity="0">
-                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="1s"/>
-                <animate attributeName="cy" values="20;35" dur="2s" repeatCount="indefinite" begin="1s"/>
-            </circle>
-            
-            <!-- Gradients -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 600 460" role="img" aria-label="">
             <defs>
-                <radialGradient id="mlGrad1" cx="30%" cy="30%">
-                    <stop offset="0%" style="stop-color:#e879f9"/>
-                    <stop offset="100%" style="stop-color:#a855f7"/>
-                </radialGradient>
-                <filter id="mlGlow">
-                    <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
-                    <feMerge>
-                        <feMergeNode in="coloredBlur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
+              <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2dd4bf" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="beamGrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".4"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+              </linearGradient>
             </defs>
-        </svg>
-    </div>
-    <h3 class="text-lg font-bold text-white mb-2">Machine Learning</h3>
-    <p class="text-sm text-gray-400">AI-driven wireless systems, computer vision, and predictive analytics</p>
-</div>
 
-<!-- 5G/6G Networks -->
-<div class="glass-card rounded-2xl p-6 text-center reveal">
-    <div class="research-icon mx-auto mb-4">
-        <svg class="network-icon-svg" viewBox="0 0 60 60" fill="none">
-            <!-- Base Tower -->
-            <rect x="28" y="35" width="4" height="20" fill="url(#towerGrad)"/>
-            <rect x="24" y="55" width="12" height="3" rx="1" fill="#4b5563"/>
-            
-            <!-- Tower Top -->
-            <circle cx="30" cy="32" r="6" fill="url(#towerGrad)" filter="url(#towerGlow)"/>
-            <circle cx="30" cy="32" r="3" fill="#f97316" opacity="0.8">
-                <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
-            </circle>
-            
-            <!-- Signal Waves -->
-            <path d="M 18 28 Q 30 15 42 28" stroke="#f97316" stroke-width="1.5" fill="none" opacity="0.6" stroke-linecap="round">
-                <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/>
-                <animate attributeName="d" values="M 18 28 Q 30 15 42 28; M 14 25 Q 30 5 46 25; M 18 28 Q 30 15 42 28" dur="3s" repeatCount="indefinite"/>
-            </path>
-            <path d="M 15 24 Q 30 8 45 24" stroke="#f97316" stroke-width="1.5" fill="none" opacity="0.4" stroke-linecap="round">
-                <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite" begin="0.5s"/>
-                <animate attributeName="d" values="M 15 24 Q 30 8 45 24; M 10 20 Q 30 -5 50 20; M 15 24 Q 30 8 45 24" dur="3s" repeatCount="indefinite" begin="0.5s"/>
-            </path>
-            <path d="M 12 20 Q 30 0 48 20" stroke="#f97316" stroke-width="1.5" fill="none" opacity="0.3" stroke-linecap="round">
-                <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite" begin="1s"/>
-                <animate attributeName="d" values="M 12 20 Q 30 0 48 20; M 6 15 Q 30 -10 54 15; M 12 20 Q 30 0 48 20" dur="3s" repeatCount="indefinite" begin="1s"/>
-            </path>
-            
-            <!-- 5G Text -->
-            <text x="30" y="48" text-anchor="middle" fill="white" font-size="5" font-weight="bold" font-family="Arial">5G</text>
-            
-            <!-- Signal Particles -->
-            <circle cx="22" cy="22" r="1" fill="#fdba74" opacity="0">
-                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
-                <animate attributeName="cy" values="28;15" dur="1.5s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="30" cy="18" r="1" fill="#fdba74" opacity="0">
-                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
-                <animate attributeName="cy" values="28;10" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
-            </circle>
-            <circle cx="38" cy="22" r="1" fill="#fdba74" opacity="0">
-                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="0.6s"/>
-                <animate attributeName="cy" values="28;15" dur="1.5s" repeatCount="indefinite" begin="0.6s"/>
-            </circle>
-            
-            <!-- Gradients -->
+            <!-- signal arcs from drone -->
+            <path class="arc a1" d="M 352 66 A 74 74 0 0 1 404 118"/>
+            <path class="arc a2" d="M 366 44 A 104 104 0 0 1 440 118"/>
+            <path class="arc a3" d="M 380 22 A 134 134 0 0 1 476 118"/>
+            <path class="arc a1" d="M 248 66 A 74 74 0 0 0 196 118"/>
+            <path class="arc a2" d="M 234 44 A 104 104 0 0 0 160 118"/>
+
+            <!-- beams -->
+            <g class="beam-sweep">
+              <polygon points="300,128 196,404 404,404" fill="url(#beamGrad)"/>
+            </g>
+            <polygon points="300,128 452,404 540,404" fill="url(#beamGrad2)"/>
+            <line x1="300" y1="128" x2="496" y2="398" stroke="#38bdf8" stroke-width="2" class="dash-move" opacity=".8"/>
+            <line x1="300" y1="128" x2="150" y2="398" stroke="#2dd4bf" stroke-width="2" class="dash-move" opacity=".7"/>
+
+            <!-- drone -->
+            <g class="drone-bob">
+              <line x1="238" y1="104" x2="362" y2="104" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="232" cy="98" rx="34" ry="6" fill="#38bdf8" opacity=".85"/>
+              <ellipse cx="368" cy="98" rx="34" ry="6" fill="#38bdf8" opacity=".85"/>
+              <rect x="262" y="104" width="76" height="30" rx="14" fill="#0d2a47" stroke="#2dd4bf" stroke-width="2.5"/>
+              <circle cx="300" cy="119" r="8" fill="#2dd4bf"/>
+              <circle cx="300" cy="119" r="3.5" fill="#04241f"/>
+              <line x1="278" y1="134" x2="270" y2="150" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+              <line x1="322" y1="134" x2="330" y2="150" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <!-- skyline -->
+            <g fill="#0a2138" stroke="rgba(125,211,252,.35)" stroke-width="1.5">
+              <rect x="18" y="300" width="64" height="118"/>
+              <rect x="92" y="262" width="52" height="156"/>
+              <rect x="402" y="282" width="58" height="136"/>
+              <rect x="522" y="312" width="62" height="106"/>
+            </g>
+            <g fill="#fbbf24" opacity=".85">
+              <rect x="34" y="322" width="9" height="9"/><rect x="54" y="346" width="9" height="9"/>
+              <rect x="106" y="286" width="9" height="9"/><rect x="122" y="318" width="9" height="9"/>
+              <rect x="418" y="306" width="9" height="9"/><rect x="538" y="334" width="9" height="9"/>
+            </g>
+
+            <!-- bus, the blocker -->
+            <g>
+              <rect x="212" y="356" width="118" height="46" rx="10" fill="#f59e0b"/>
+              <rect x="224" y="366" width="20" height="16" rx="3" fill="#082f49"/>
+              <rect x="250" y="366" width="20" height="16" rx="3" fill="#082f49"/>
+              <rect x="276" y="366" width="20" height="16" rx="3" fill="#082f49"/>
+              <circle cx="240" cy="406" r="11" fill="#0a2138" stroke="#e2e8f0" stroke-width="3"/>
+              <circle cx="302" cy="406" r="11" fill="#0a2138" stroke="#e2e8f0" stroke-width="3"/>
+            </g>
+
+            <!-- people with phones -->
+            <g stroke="#e8f4f8" stroke-width="4" stroke-linecap="round">
+              <circle cx="150" cy="376" r="8" fill="#e8f4f8" stroke="none"/>
+              <line x1="150" y1="386" x2="150" y2="406"/>
+              <circle cx="496" cy="376" r="8" fill="#e8f4f8" stroke="none"/>
+              <line x1="496" y1="386" x2="496" y2="406"/>
+            </g>
+            <circle cx="150" cy="368" r="4" fill="#2dd4bf" class="blink"/>
+            <circle cx="496" cy="368" r="4" fill="#38bdf8" class="blink"/>
+
+            <line x1="0" y1="418" x2="600" y2="418" stroke="rgba(125,211,252,.4)" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats reveal" aria-label="Headline results">
+        <div class="stat">
+          <div class="num">~90<span>%</span></div>
+          <p>top-1 accuracy for vision-aided mmWave beam prediction</p>
+        </div>
+        <div class="stat">
+          <div class="num">~100<span>%</span></div>
+          <p>top-3 accuracy, so the right beam is almost always in the shortlist</p>
+        </div>
+        <div class="stat">
+          <div class="num">95<span>%</span></div>
+          <p>less energy with landing stations than hovering, in collaborative Glasgow work</p>
+        </div>
+        <div class="stat">
+          <div class="num">20<span>x</span></div>
+          <p>longer service time from the same UAV energy budget</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>Networks that look before they leap</h2>
+        <p>Most wireless systems react after the signal drops. Mine try to see it coming.</p>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>At mmWave and THz frequencies, beams are narrow and fragile. A bus pulling up at the wrong moment can cut a link in an instant. The usual fix is to search for a new beam after the damage is done, which costs time and energy.</p>
+          <p>My research takes a different route. <strong>Cameras and machine learning watch the street, predict which beam will work, and spot blockages before they happen.</strong> The UAV providing the service can then switch early, while the connection stays up.</p>
+          <p>I joined the <strong>James Watt School of Engineering at the University of Glasgow</strong> in November 2026, in the Autonomous Systems and Connectivity group. Before that I spent two years as a Research Fellow in Satellite Navigation at Cranfield University, UK, and completed my PhD at Glasgow in 2025 on machine learning and computer vision for advanced UAV communications.</p>
+          <p>Alongside UAV communications, I work on federated wireless networks, THz links, and LEO positioning, navigation and timing for more resilient satellite navigation.</p>
+        </div>
+        <aside class="fact-card reveal" aria-label="At a glance">
+          <h3><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span>At a glance</h3>
+          <dl>
+            <div>
+              <dt>Current role</dt>
+              <dd>Postdoctoral Research Associate <span>James Watt School of Engineering, University of Glasgow</span></dd>
+            </div>
+            <div>
+              <dt>Research group</dt>
+              <dd>Autonomous Systems and Connectivity</dd>
+            </div>
+            <div>
+              <dt>PhD</dt>
+              <dd>University of Glasgow, 2025 <span>Supervised by Prof Sajjad Hussain and Dr Ahmed Zoha</span></dd>
+            </div>
+            <div>
+              <dt>Previously</dt>
+              <dd>Research Fellow in Satellite Navigation, Cranfield University, UK <span>Two years, with a PGCert in Academic Practice</span></dd>
+            </div>
+            <div>
+              <dt>Recognition</dt>
+              <dd>AFHEA. Global Talent endorsed by the Royal Academy of Engineering</dd>
+            </div>
+            <div>
+              <dt>Memberships</dt>
+              <dd>IEEE, Communications Society and Aerospace and Electronic Systems Society</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>Research focus</h2>
+        <p>Six threads, one question running through them: how do we keep high-frequency links alive in a moving, cluttered world?</p>
+      </div>
+
+      <div class="bento">
+        <article class="card span-3 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21 L5 9 M12 21 L12 7 M12 21 L19 9"/><circle cx="12" cy="4.5" r="2.2"/></svg>
+          </div>
+          <h3>Beam prediction</h3>
+          <p>Finding the best mmWave beam usually means testing them one by one. I use camera images and learning models to predict the right beam directly, cutting the search down to almost nothing.</p>
+          <div class="bars" aria-label="Beam prediction accuracy">
+            <div class="bar-row"><span class="lab">Top-1</span><div class="track"><div class="fill w90"></div></div><span class="val">~90%</span></div>
+            <div class="bar-row"><span class="lab">Top-3</span><div class="track"><div class="fill w100"></div></div><span class="val">~100%</span></div>
+          </div>
+        </article>
+
+        <article class="card span-3 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="15" height="9" rx="2"/><path d="M7 16v2.5M14 16v2.5M18 10l3 3M21 10l-3 3"/></svg>
+          </div>
+          <h3>Blockage prediction</h3>
+          <p>A bus is all it takes to block a narrow beam. My models watch the scene and forecast the blockage, so the UAV providing the service can reroute the link before anyone notices a drop.</p>
+          <p class="note">Try the live sketch below. The bus is the blocker, the UAV is the service provider.</p>
+        </article>
+
+        <article class="card span-4 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L5 13 h6 l-2 9 9-12 h-6 z"/></svg>
+          </div>
+          <h3>Energy optimisation</h3>
+          <p>A hovering UAV burns most of its battery just staying in the air. Landing stations change that maths. In collaborative work at Glasgow with Attai Abubakar, landing used about 95% less energy than optimal hovering and stretched service time more than twentyfold.</p>
+          <div class="big-nums">
+            <div><div class="n">95% less</div><div class="t">energy than hovering in place</div></div>
+            <div><div class="n">20x longer</div><div class="t">service time from the same battery</div></div>
+          </div>
+        </article>
+
+        <article class="card span-2 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 7.5 L10.5 16 M17 7.5 L13.5 16 M7.4 6 h9.2"/></svg>
+          </div>
+          <h3>Federated wireless networks</h3>
+          <p>Nodes learn together without handing over their raw data. Useful when cameras watch streets and privacy matters.</p>
+        </article>
+
+        <article class="card span-2 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20 a16 16 0 0 1 16-16 M4 20 a11 11 0 0 1 11-11 M4 20 a6 6 0 0 1 6-6"/><circle cx="4.5" cy="19.5" r="1.6" fill="currentColor"/></svg>
+          </div>
+          <h3>UAVs as flying base stations</h3>
+          <p>Coverage where and when it is needed, for 5G today and 6G next. Positioning, load and energy all have to be solved together.</p>
+        </article>
+
+        <article class="card span-2 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12 q3-6 6 0 t6 0 t6 0"/><path d="M3 18 q3-6 6 0 t6 0 t6 0" opacity=".55"/></svg>
+          </div>
+          <h3>THz communications</h3>
+          <p>Huge bandwidth, tiny beams, hard problems. Prediction matters even more as frequencies climb.</p>
+        </article>
+
+        <article class="card span-2 reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M5 5 l4 4 M19 5 l-4 4 M5 19 l4-4 M19 19 l-4-4"/><circle cx="4" cy="4" r="1.6"/><circle cx="20" cy="4" r="1.6"/><circle cx="4" cy="20" r="1.6"/><circle cx="20" cy="20" r="1.6"/></svg>
+          </div>
+          <h3>LEO PNT and satellite navigation</h3>
+          <p>Low Earth orbit signals as a backup for positioning and timing when GPS is jammed, spoofed or simply unavailable.</p>
+        </article>
+      </div>
+
+      <!-- Interactive demo -->
+      <div class="demo reveal">
+        <div class="demo-head">
+          <div>
+            <h3>See a blockage coming</h3>
+            <p>A street-level sketch of the idea. The tower serves the user until a bus is about to cross the beam. Prediction spots it early and hands the link to the UAV.</p>
+          </div>
+          <button class="btn btn-ghost" id="demoToggle" type="button" aria-pressed="false">Pause</button>
+        </div>
+        <div class="demo-stage">
+          <svg id="demoSvg" viewBox="0 0 860 360" role="img" aria-label="Animation: a bus approaches the beam between a tower and a user. The system predicts the blockage and switches the link to a UAV before the bus blocks it.">
             <defs>
-                <linearGradient id="towerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" style="stop-color:#f97316"/>
-                    <stop offset="100%" style="stop-color:#ea580c"/>
-                </linearGradient>
-                <filter id="towerGlow">
-                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
-                    <feMerge>
-                        <feMergeNode in="coloredBlur"/>
-                        <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                </filter>
+              <linearGradient id="demoBeam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".45"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+              </linearGradient>
             </defs>
-        </svg>
+            <!-- buildings -->
+            <g fill="#0a2138" stroke="rgba(125,211,252,.3)">
+              <rect x="150" y="190" width="70" height="118"/>
+              <rect x="620" y="205" width="64" height="103"/>
+              <rect x="700" y="168" width="56" height="140"/>
+            </g>
+            <g fill="#fbbf24" opacity=".8">
+              <rect x="166" y="212" width="9" height="9"/><rect x="192" y="240" width="9" height="9"/>
+              <rect x="638" y="228" width="9" height="9"/><rect x="716" y="192" width="9" height="9"/>
+            </g>
+            <!-- tower -->
+            <g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round">
+              <line x1="92" y1="308" x2="112" y2="150"/>
+              <line x1="132" y1="308" x2="112" y2="150"/>
+              <line x1="99" y1="252" x2="125" y2="252"/>
+              <line x1="104" y1="205" x2="120" y2="205"/>
+            </g>
+            <circle cx="112" cy="142" r="9" fill="#2dd4bf"/>
+            <text x="112" y="338" text-anchor="middle" fill="#a9c6d6" font-size="15" font-weight="600">Tower</text>
+
+            <!-- beams -->
+            <line id="directBeam" x1="112" y1="142" x2="770" y2="282" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon id="uavBeamCone" points="455,86 724,308 816,308" fill="url(#demoBeam)" opacity="0"/>
+            <line id="uavBeam" x1="455" y1="86" x2="770" y2="282" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+            <circle id="warnRing" cx="520" cy="228" r="26" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 6" opacity="0"/>
+
+            <!-- UAV -->
+            <g id="demoDrone">
+              <line x1="408" y1="72" x2="502" y2="72" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="402" cy="66" rx="28" ry="5" fill="#38bdf8"/>
+              <ellipse cx="508" cy="66" rx="28" ry="5" fill="#38bdf8"/>
+              <rect x="424" y="72" width="62" height="26" rx="12" fill="#0d2a47" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="455" cy="85" r="7" fill="#38bdf8"/>
+            </g>
+            <text x="455" y="42" text-anchor="middle" fill="#a9c6d6" font-size="15" font-weight="600">UAV service provider</text>
+
+            <!-- bus -->
+            <g id="demoBus">
+              <rect x="0" y="238" width="132" height="54" rx="11" fill="#f59e0b"/>
+              <rect x="12" y="250" width="22" height="18" rx="3" fill="#082f49"/>
+              <rect x="42" y="250" width="22" height="18" rx="3" fill="#082f49"/>
+              <rect x="72" y="250" width="22" height="18" rx="3" fill="#082f49"/>
+              <rect x="102" y="250" width="18" height="18" rx="3" fill="#082f49"/>
+              <circle cx="32" cy="296" r="12" fill="#0a2138" stroke="#e2e8f0" stroke-width="3"/>
+              <circle cx="100" cy="296" r="12" fill="#0a2138" stroke="#e2e8f0" stroke-width="3"/>
+            </g>
+
+            <!-- user -->
+            <g stroke="#e8f4f8" stroke-width="4" stroke-linecap="round">
+              <circle cx="770" cy="262" r="9" fill="#e8f4f8" stroke="none"/>
+              <line x1="770" y1="273" x2="770" y2="300"/>
+            </g>
+            <circle id="userDot" cx="770" cy="252" r="5" fill="#2dd4bf"/>
+            <text x="770" y="338" text-anchor="middle" fill="#a9c6d6" font-size="15" font-weight="600">User</text>
+
+            <line x1="0" y1="308" x2="860" y2="308" stroke="rgba(125,211,252,.4)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="demo-foot">
+          <span class="status" id="demoStatus"><span class="sdot" aria-hidden="true"></span><span id="demoStatusText">Line of sight clear. Tower link active.</span></span>
+          <span class="hint">The switch happens before the bus reaches the beam. That head start is the whole point.</span>
+        </div>
+      </div>
     </div>
-    <h3 class="text-lg font-bold text-white mb-2">5G/6G Networks</h3>
-    <p class="text-sm text-gray-400">Next-generation wireless communications and mmWave/THz systems</p>
-</div>
-            </div>
-        </div>
-    </section>
+  </section>
 
-    <!-- Experience Timeline -->
-    <section id="experience" class="py-24 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <h2 class="font-display text-4xl font-bold text-white mb-4">Professional Experience</h2>
-                <p class="text-gray-400">Academic and research positions throughout my career</p>
-            </div>
-
-            <div class="relative">
-                <div class="timeline-line"></div>
-
-                <!-- Cranfield Research Fellow -->
-                <div class="relative mb-12 reveal">
-                    <div class="timeline-dot" style="top: 24px;"></div>
-                    <div class="md:w-1/2 md:ml-auto md:pl-12">
-                        <div class="glass-card rounded-2xl p-6 relative">
-                            <div class="absolute -left-3 top-6 w-6 h-6 bg-blue-500 rounded-full md:hidden"></div>
-                            <div class="flex items-center gap-3 mb-3">
-                                <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold">Current</span>
-                                <span class="text-gray-400 text-sm">Oct 2024 - Present</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-1">Research Fellow</h3>
-                            <p class="text-blue-400 font-medium mb-3">Cranfield University, UK</p>
-                            <ul class="text-gray-300 text-sm space-y-2 list-disc list-inside">
-                                <li>Leading ESA-funded project on PNT Service Development with Next Generation Constellations</li>
-                                <li>Collaborating with OneWeb and National Physical Laboratory (NPL)</li>
-                                <li>Developing algorithms for autonomous PNT systems</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contributing Lecturer -->
-                <div class="relative mb-12 reveal">
-                    <div class="timeline-dot" style="top: 24px;"></div>
-                    <div class="md:w-1/2 md:mr-auto md:pr-12 md:text-right">
-                        <div class="glass-card rounded-2xl p-6 relative">
-                            <div class="absolute -right-3 top-6 w-6 h-6 bg-purple-500 rounded-full md:hidden"></div>
-                            <div class="flex items-center justify-end gap-3 mb-3 md:flex-row-reverse">
-                                <span class="text-gray-400 text-sm">Oct 2024 - Present</span>
-                                <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-semibold">Teaching</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-1">Contributing Lecturer</h3>
-                            <p class="text-purple-400 font-medium mb-3">Cranfield University, UK</p>
-                            <ul class="text-gray-300 text-sm space-y-2 list-disc list-inside md:list-inside">
-                                <li>Statistical Learning Methods (KNN, LDA, Decision Trees)</li>
-                                <li>AI for Autonomous Systems</li>
-                                <li>Sensors, Perception & Visualization</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ISAC Researcher -->
-                <div class="relative mb-12 reveal">
-                    <div class="timeline-dot" style="top: 24px;"></div>
-                    <div class="md:w-1/2 md:ml-auto md:pl-12">
-                        <div class="glass-card rounded-2xl p-6 relative">
-                            <div class="absolute -left-3 top-6 w-6 h-6 bg-green-500 rounded-full md:hidden"></div>
-                            <div class="flex items-center gap-3 mb-3">
-                                <span class="text-gray-400 text-sm">Oct 2024 - Mar 2025</span>
-                                <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-300 text-xs font-semibold">Research</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-1">Researcher in ISAC Systems</h3>
-                            <p class="text-green-400 font-medium mb-3">Cranfield University (EPSRC Funded)</p>
-                            <p class="text-gray-300 text-sm">Machine Learning-Driven LOS/NLOS Localisation for RIS-Aided ISAC in Dynamic Indoor Environments</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Glasgow GTA -->
-                <div class="relative mb-12 reveal">
-                    <div class="timeline-dot" style="top: 24px;"></div>
-                    <div class="md:w-1/2 md:mr-auto md:pr-12 md:text-right">
-                        <div class="glass-card rounded-2xl p-6 relative">
-                            <div class="absolute -right-3 top-6 w-6 h-6 bg-orange-500 rounded-full md:hidden"></div>
-                            <div class="flex items-center justify-end gap-3 mb-3 md:flex-row-reverse">
-                                <span class="text-gray-400 text-sm">Sept 2021 - Sept 2024</span>
-                                <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-semibold">PhD</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-1">Graduate Teaching Assistant</h3>
-                            <p class="text-orange-400 font-medium mb-3">University of Glasgow</p>
-                            <p class="text-gray-300 text-sm">Digital Signal Processing, Integrated System Design, Programming</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- University of Lahore -->
-                <div class="relative reveal">
-                    <div class="timeline-dot" style="top: 24px;"></div>
-                    <div class="md:w-1/2 md:ml-auto md:pl-12">
-                        <div class="glass-card rounded-2xl p-6 relative">
-                            <div class="absolute -left-3 top-6 w-6 h-6 bg-red-500 rounded-full md:hidden"></div>
-                            <div class="flex items-center gap-3 mb-3">
-                                <span class="text-gray-400 text-sm">Feb 2020 - May 2021</span>
-                                <span class="px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-semibold">Lecturer</span>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-1">Lecturer</h3>
-                            <p class="text-red-400 font-medium mb-3">University of Lahore, Islamabad</p>
-                            <p class="text-gray-300 text-sm">Software Engineering, Database Systems, Operating Systems, Programming (C, C++, Python, Java)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Research & Publications -->
-    <section id="research" class="py-24 relative bg-slate-900/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <h2 class="font-display text-4xl font-bold text-white mb-4">Research & Publications</h2>
-                <p class="text-gray-400">Selected journal articles, conference papers, and ongoing research</p>
-                <div class="mt-4">
-                    <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full text-blue-400 hover:text-white hover:bg-blue-500/20 transition border border-blue-500/30">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0Z"/>
-                        </svg>
-                        View All Publications on Google Scholar
-                    </a>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Journal Article 1 -->
-                <div class="glass-card rounded-2xl p-6 pub-card reveal">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-300 text-xs">Journal</span>
-                        <span class="text-gray-500 text-xs">2024</span>
-                    </div>
-                    <h3 class="font-semibold text-white mb-2 line-clamp-2">Proactive blockage prediction for UAV assisted handover in future wireless network</h3>
-                    <p class="text-gray-400 text-sm mb-3">arXiv preprint</p>
-                    <div class="flex gap-2 text-xs text-gray-500">
-                        <span>UAV</span>
-                        <span>•</span>
-                        <span>Handover</span>
-                        <span>•</span>
-                        <span>ML</span>
-                    </div>
-                </div>
-
-                <!-- Journal Article 2 -->
-                <div class="glass-card rounded-2xl p-6 pub-card reveal">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-300 text-xs">Journal</span>
-                        <span class="text-gray-500 text-xs">2023</span>
-                    </div>
-                    <h3 class="font-semibold text-white mb-2 line-clamp-2">A survey on energy optimization techniques in UAV-based cellular networks</h3>
-                    <p class="text-gray-400 text-sm mb-3">Drones (MDPI) - Vol. 7, No. 3</p>
-                    <div class="flex gap-2 text-xs text-gray-500">
-                        <span>Energy Optimization</span>
-                        <span>•</span>
-                        <span>UAV Networks</span>
-                    </div>
-                </div>
-
-                <!-- Journal Article 3 -->
-                <div class="glass-card rounded-2xl p-6 pub-card reveal">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-300 text-xs">Journal</span>
-                        <span class="text-gray-500 text-xs">2023</span>
-                    </div>
-                    <h3 class="font-semibold text-white mb-2 line-clamp-2">Latency-aware blockage prediction in vision-aided federated wireless networks</h3>
-                    <p class="text-gray-400 text-sm mb-3">Frontiers in Communications and Networks</p>
-                    <div class="flex gap-2 text-xs text-gray-500">
-                        <span>Federated Learning</span>
-                        <span>•</span>
-                        <span>Computer Vision</span>
-                    </div>
-                </div>
-
-                <!-- Conference 1 -->
-                <div class="glass-card rounded-2xl p-6 pub-card reveal">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2 py-1 rounded bg-purple-500/20 text-purple-300 text-xs">Conference</span>
-                        <span class="text-gray-500 text-xs">IEEE PIMRC 2023</span>
-                    </div>
-                    <h3 class="font-semibold text-white mb-2 line-clamp-2">Vision-assisted beam prediction for real world 6G drone communication</h3>
-                    <p class="text-gray-400 text-sm mb-3">34th Annual International Symposium on Personal, Indoor and Mobile Radio Communications</p>
-                    <div class="flex gap-2 text-xs text-gray-500">
-                        <span>6G</span>
-                        <span>•</span>
-                        <span>Beam Prediction</span>
-                        <span>•</span>
-                        <span>Computer Vision</span>
-                    </div>
-                </div>
-
-                <!-- Conference 2 -->
-                <div class="glass-card rounded-2xl p-6 pub-card reveal">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2 py-1 rounded bg-purple-500/20 text-purple-300 text-xs">Conference</span>
-                        <span class="text-gray-500 text-xs">IEEE AP-S/URSI 2022</span>
-                    </div>
-                    <h3 class="font-semibold text-white mb-2 line-clamp-2">UAV-assisted 5G networks for optimised coverage under dynamic traffic load</h3>
-                    <p class="text-gray-400 text-sm mb-3">International Symposium on Antennas and Propagation</p>
-                    <div class="flex gap-2 text-xs text-gray-500">
-                        <span>5G</span>
-                        <span>•</span>
-                        <span>Coverage Optimization</span>
-                        <span>•</span>
-                        <span>UAV</span>
-                    </div>
-                </div>
-
-                <!-- Book Chapter -->
-                <div class="glass-card rounded-2xl p-6 pub-card reveal">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2 py-1 rounded bg-green-500/20 text-green-300 text-xs">Book Chapter</span>
-                        <span class="text-gray-500 text-xs">2024</span>
-                    </div>
-                    <h3 class="font-semibold text-white mb-2 line-clamp-2">Multi-modal beam prediction for enhanced beam management in drone communication networks</h3>
-                    <p class="text-gray-400 text-sm mb-3">Multimodal Intelligent Sensing in Modern Applications, Wiley</p>
-                    <div class="flex gap-2 text-xs text-gray-500">
-                        <span>Multi-modal</span>
-                        <span>•</span>
-                        <span>Beam Management</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Ongoing Research -->
-            <div class="mt-12 reveal">
-                <h3 class="font-display text-2xl font-bold text-white mb-6 text-center">Ongoing Research Projects</h3>
-                <div class="glass-card rounded-2xl p-8">
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="satellite" class="w-5 h-5 text-blue-400 mt-1"></i>
-                                <div>
-                                    <h4 class="font-semibold text-white">PNT Service Development with Next Generation Constellations</h4>
-                                    <p class="text-sm text-gray-400">ESA ARTES Programme with OneWeb & NPL</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="wifi" class="w-5 h-5 text-purple-400 mt-1"></i>
-                                <div>
-                                    <h4 class="font-semibold text-white">ML-Driven LOS/NLOS Localisation for RIS-Aided ISAC</h4>
-                                    <p class="text-sm text-gray-400">EPSRC CHEDDAR Telecoms Hub</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="brain" class="w-5 h-5 text-green-400 mt-1"></i>
-                                <div>
-                                    <h4 class="font-semibold text-white">Vision-aided On-device ML for mmWave/THz Communications</h4>
-                                    <p class="text-sm text-gray-400">Under Review - Low-latency beam prediction</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-3">
-                                <i data-lucide="shield" class="w-5 h-5 text-orange-400 mt-1"></i>
-                                <div>
-                                    <h4 class="font-semibold text-white">Cybersecurity for Vehicle-to-Vehicle Communication</h4>
-                                    <p class="text-sm text-gray-400">Hybrid approach for secure IoV</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <h2 class="font-display text-4xl font-bold text-white mb-4">Technical Expertise</h2>
-                <p class="text-gray-400">Core competencies and technical skills</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- AI & Machine Learning -->
-                <div class="glass-card rounded-2xl p-6 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-4">
-                        <i data-lucide="brain" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-4">AI & Machine Learning</h3>
-                    <div class="space-y-3">
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">Python (TensorFlow, Scikit-learn)</span>
-                                <span class="text-blue-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">Computer Vision</span>
-                                <span class="text-blue-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">Risk Prediction & Anomaly Detection</span>
-                                <span class="text-blue-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Wireless Communications -->
-                <div class="glass-card rounded-2xl p-6 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4">
-                        <i data-lucide="radio" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-4">Wireless Communications</h3>
-                    <div class="space-y-3">
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">5G/6G Systems</span>
-                                <span class="text-purple-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">UAV Communications</span>
-                                <span class="text-purple-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">Satellite Navigation (GNSS)</span>
-                                <span class="text-purple-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hardware & SDR -->
-                <div class="glass-card rounded-2xl p-6 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mb-4">
-                        <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-4">Hardware & SDR</h3>
-                    <div class="space-y-3">
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">USRP (N210, X410, X440)</span>
-                                <span class="text-green-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">BladeRF</span>
-                                <span class="text-green-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-sm mb-1">
-                                <span class="text-gray-300">RF Signal Processing</span>
-                                <span class="text-green-400"></span>
-                            </div>
-                            <div class="skill-bar"><div class="skill-progress" data-width="88"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Programming -->
-                <div class="glass-card rounded-2xl p-6 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mb-4">
-                        <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-4">Programming</h3>
-                    <div class="flex flex-wrap gap-2 mt-4">
-                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Python</span>
-                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">MATLAB</span>
-                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">C/C++</span>
-                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">Java</span>
-                          <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">HTML</span>
-                          <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">PHP</span>
-                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">R</span>
-                        <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-sm">LaTeX</span>
-                    </div>
-                </div>
-
-                <!-- Cybersecurity -->
-                <div class="glass-card rounded-2xl p-6 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center mb-4">
-                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-4">Cybersecurity</h3>
-                    <ul class="space-y-2 text-gray-300 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Network Security</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> IDS/IPS Concepts</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> Secure Communication Protocols</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-red-400"></i> GNSS Security & Resilience</li>
-                    </ul>
-                </div>
-
-                <!-- Teaching & Research -->
-                <div class="glass-card rounded-2xl p-6 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-4">
-                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-4">Teaching & Research</h3>
-                    <ul class="space-y-2 text-gray-300 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Curriculum Design</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Student Supervision</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Grant Writing</li>
-                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-400"></i> Academic Publishing</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Collaborations with Real Logos -->
-<section class="py-16 relative bg-slate-900/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12 reveal">
-            <h2 class="font-display text-3xl font-bold text-white mb-4">Research Collaborations</h2>
-            <p class="text-gray-400 mb-8">Working with leading institutions and organizations</p>
-        </div>
-        
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center justify-items-center reveal">
-            <!-- ESA Logo -->
-            <div class="w-40 h-40 rounded-full overflow-hidden flex items-center justify-center" title="European Space Agency">
-                <img src="ESA_logo_2020_White-1024x643.jpg" alt="ESA" class="w-full h-full object-cover">
-            </div>
-            <!-- OneWeb Logo -->
-            <div class="w-40 h-40 rounded-full overflow-hidden flex items-center justify-center" title="Eutelsat OneWeb">
-                <img src="Eutelsat-OneWeb-logo_400.jpg" alt="OneWeb" class="w-full h-full object-cover">
-            </div>
-            <!-- NPL Logo -->
-            <div class="w-40 h-40 rounded-full overflow-hidden flex items-center justify-center" title="National Physical Laboratory">
-                <img src="b68c519f-88a4-456a-9e92351fb912aa5d.jpg" alt="NPL" class="w-full h-full object-cover">
-            </div>
-            <!-- Cranfield Logo -->
-            <div class="w-40 h-40 rounded-full overflow-hidden flex items-center justify-center" title="Cranfield University">
-                <img src="1.png" alt="Cranfield University" class="w-full h-full object-cover">
-            </div>
-            <!-- University of Glasgow Logo -->
-            <div class="w-40 h-40 rounded-full overflow-hidden flex items-center justify-center" title="University of Glasgow">
-                <img src="uofg.png" alt="University of Glasgow" class="w-full h-full object-cover">
-            </div>
-            <!-- EPSRC Text Logo -->
-            <div class="w-40 h-40 rounded-full overflow-hidden flex flex-col items-center justify-center border border-gray-600" title="Engineering and Physical Sciences Research Council">
-                  <img src="epsrc.png" alt="University of Glasgow" class="w-full h-full object-cover">
-            </div>
-        </div>
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>Selected publications</h2>
+        <p>The papers behind the numbers above.</p>
+      </div>
+      <div class="pub-list reveal">
+        <article class="pub">
+          <span class="year">2023</span>
+          <h3>Vision-assisted beam prediction for real world 6G drone communication</h3>
+          <span class="venue">IEEE PIMRC</span>
+        </article>
+        <article class="pub">
+          <span class="year">2023</span>
+          <h3>Latency-aware blockage prediction in vision-aided federated wireless networks</h3>
+          <span class="venue">2023</span>
+        </article>
+        <article class="pub">
+          <span class="year">2023</span>
+          <h3>A survey on energy optimization techniques in UAV-based cellular networks</h3>
+          <span class="venue">Drones</span>
+        </article>
+        <article class="pub">
+          <span class="year">2023</span>
+          <h3>Coverage and throughput analysis of an energy efficient UAV base station positioning scheme</h3>
+          <span class="venue">Computer Networks</span>
+        </article>
+        <article class="pub">
+          <span class="year">2022</span>
+          <h3>UAV-assisted 5G networks for optimised coverage under dynamic traffic load</h3>
+          <span class="venue">2022</span>
+        </article>
+      </div>
+      <div class="pub-links reveal">
+        <a class="btn btn-ghost" href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn btn-ghost" href="https://orcid.org/0000-0002-6861-7213" target="_blank" rel="noopener">ORCID record</a>
+      </div>
     </div>
-</section>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 relative">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <h2 class="font-display text-4xl font-bold text-white mb-4">Get in Touch</h2>
-                <p class="text-gray-400">Let's collaborate on research or discuss opportunities</p>
-            </div>
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>Experience</h2>
+        <p>Glasgow, Cranfield, and back to Glasgow.</p>
+      </div>
+      <ol class="timeline reveal">
+        <li class="now">
+          <span class="node" aria-hidden="true"></span>
+          <span class="when">Nov 2026 to present</span>
+          <h3>Postdoctoral Research Associate, University of Glasgow</h3>
+          <p>James Watt School of Engineering, Autonomous Systems and Connectivity group. UAV communications for 5G and 6G, with vision-aided beam and blockage prediction at the centre of the work.</p>
+        </li>
+        <li>
+          <span class="node" aria-hidden="true"></span>
+          <span class="when">Two years</span>
+          <h3>Research Fellow in Satellite Navigation, Cranfield University, UK</h3>
+          <p>Two years of research and teaching in satellite navigation, alongside a PGCert in Academic Practice. The teaching side still shapes how I explain this work: plainly, and with the picture first.</p>
+        </li>
+        <li>
+          <span class="node" aria-hidden="true"></span>
+          <span class="when">2025</span>
+          <h3>PhD, University of Glasgow</h3>
+          <p>Machine learning and computer vision for advanced UAV communications, supervised by Prof Sajjad Hussain and Dr Ahmed Zoha.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-            <div class="glass-card rounded-3xl p-8 md:p-12 reveal">
-                <div class="grid md:grid-cols-2 gap-12">
-                    <div>
-                        <h3 class="text-2xl font-bold text-white mb-6">Contact Information</h3>
-                        
-                        <div class="space-y-6">
-                            <a href="mailto:iftikhar.ahmad@cranfield.ac.uk" class="flex items-center gap-4 group">
-                                <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/30 transition">
-                                    <i data-lucide="mail" class="w-5 h-5 text-blue-400"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-400">Email</p>
-                                    <p class="text-white group-hover:text-blue-400 transition">iftikhar.ahmad@cranfield.ac.uk</p>
-                                </div>
-                            </a>
-
-                            <a href="tel:+447424978740" class="flex items-center gap-4 group">
-                                <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center group-hover:bg-green-500/30 transition">
-                                    <i data-lucide="phone" class="w-5 h-5 text-green-400"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-400">Phone</p>
-                                    <p class="text-white group-hover:text-green-400 transition">+44 (74) 249 78740</p>
-                                </div>
-                            </a>
-
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
-                                    <i data-lucide="building-2" class="w-5 h-5 text-purple-400"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm text-gray-400">Institution</p>
-                                    <p class="text-white">Cranfield University, UK</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 pt-8 border-t border-white/10">
-                            <p class="text-sm text-gray-400 mb-4">Professional Profiles</p>
-                            <div class="flex gap-4">
-                                <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="social-icon w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-blue-500/30 transition border border-white/20" title="Google Scholar">
-                                    <svg class="w-6 h-6 text-gray-300 hover:text-white" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0Z"/>
-                                    </svg>
-                                </a>
-                                <a href="https://www.linkedin.com/in/iftikhar-ahmad1/" target="_blank" class="social-icon w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-blue-500/30 transition border border-white/20" title="LinkedIn">
-                                    <svg class="w-6 h-6 text-gray-300 hover:text-white" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                                    </svg>
-                                </a>
-                                <a href="https://www.cranfield.ac.uk/people/dr-iftikhar-ahmad-e3404" class="social-icon w-12 h-12 rounded-full glass flex items-center justify-center hover:bg-blue-500/30 transition border border-white/20" title="Cranfield Profile">
-                                    <img src="1.png" alt="Cranfield" class="w-20 h-20 object-contain rounded">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you for your message! I will get back to you soon.');">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">Name</label>
-                                <input type="text" class="w-full px-4 py-3 rounded-xl glass bg-transparent border border-white/10 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none transition" placeholder="Your name">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                                <input type="email" class="w-full px-4 py-3 rounded-xl glass bg-transparent border border-white/10 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none transition" placeholder="your@email.com">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                                <textarea rows="4" class="w-full px-4 py-3 rounded-xl glass bg-transparent border border-white/10 text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none transition resize-none" placeholder="Your message..."></textarea>
-                            </div>
-                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold text-white hover:shadow-lg hover:shadow-blue-500/25 transition transform hover:scale-[1.02]">
-                                Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>Working on UAVs, 6G, or resilient navigation?</h2>
+        <p>I am always glad to talk research, collaboration, or teaching. The quickest way to reach me is LinkedIn. My papers and code are linked below too.</p>
+        <div class="profile-links">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/iftikhar-ahmad1" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn btn-ghost" href="https://orcid.org/0000-0002-6861-7213" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn btn-ghost" href="https://github.com/iftikharahm3-hash" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="py-8 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-gray-400 text-sm">© 2024 Dr. Iftikhar Ahmad. All rights reserved.</p>
-            <div class="flex gap-6 text-sm text-gray-400">
-                <span class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-yellow-500"></i> Global Talent - Royal Academy of Engineering</span>
-            </div>
-            <div class="flex gap-4">
-                <a href="https://scholar.google.com.pk/citations?user=eKVSDIQAAAAJ&hl=en" target="_blank" class="text-gray-400 hover:text-white transition">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14Zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0Z"/>
-                    </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/iftikhar-ahmad1/" target="_blank" class="text-gray-400 hover:text-white transition">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                </a>
-            </div>
+  <!-- PORTFOLIO ASSISTANT -->
+  <section id="portfolio-assistant">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2><span class="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>Ask my Portfolio Assistant</h2>
+        <p>This is my Portfolio Assistant. Ask it about my research, projects, teaching, publications or skills, or check how I fit a role.</p>
+        <div class="ask-tabs" role="tablist" aria-label="Portfolio Assistant options">
+          <button class="ask-tab" role="tab" id="tab-ask" aria-selected="true" aria-controls="panel-ask" type="button">Ask a question</button>
+          <button class="ask-tab" role="tab" id="tab-fit" aria-selected="false" aria-controls="panel-fit" type="button">Check fit for a role</button>
         </div>
-    </footer>
+        <div class="chat-card">
+          <div id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
+            <div class="chat-log" id="chat-log" aria-live="polite">
+              <div class="bubble assistant">Hi, I'm Iftikhar's portfolio assistant. Ask me about his research, projects, teaching, publications or skills.</div>
+            </div>
+            <div class="chips" aria-label="Suggested questions">
+              <button class="chip" type="button">What is his current research?</button>
+              <button class="chip" type="button">What did he do at Cranfield?</button>
+              <button class="chip" type="button">What has he taught?</button>
+              <button class="chip" type="button">Tell me about his beam prediction work</button>
+              <button class="chip" type="button">What about GPS and satellite navigation?</button>
+              <button class="chip" type="button">How can I contact him?</button>
+            </div>
+            <label class="ask-label" for="ask-input">Your question</label>
+            <input class="ask-input" id="ask-input" type="text" placeholder="e.g. What has he done on UAV communications?" autocomplete="off">
+            <button class="ask-btn" id="ask-btn" type="button">Ask</button>
+          </div>
+          <div id="panel-fit" role="tabpanel" aria-labelledby="tab-fit" hidden>
+            <div class="chat-log" aria-live="polite">
+              <div class="bubble assistant">Paste a role description and I'll check it against Iftikhar's evidenced skills. I'll name the strengths that match and anything the portfolio does not evidence.</div>
+            </div>
+            <label class="ask-label" for="fit-input">Role description</label>
+            <textarea class="ask-textarea" id="fit-input" placeholder="Paste the role description here"></textarea>
+            <button class="ask-btn" id="fit-btn" type="button">Check fit</button>
+            <div class="chat-log" id="fit-log" aria-live="polite" style="margin-top:1.4rem"></div>
+          </div>
+          <p class="ask-note">Answers come from the verified facts on this page. For anything else, message Iftikhar on LinkedIn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <script>
-        // Initialize Lucide icons
-        lucide.createIcons();
+<footer>
+  <div class="wrap foot-inner">
+    <span>Dr Iftikhar Ahmad, AFHEA. University of Glasgow.</span>
+    <span>
+      <a href="https://www.linkedin.com/in/iftikhar-ahmad1" target="_blank" rel="noopener">LinkedIn</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://orcid.org/0000-0002-6861-7213" target="_blank" rel="noopener">ORCID</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://github.com/iftikharahm3-hash" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
 
-        // Generate floating particles
-        function createParticles() {
-            const container = document.getElementById('particles');
-            for (let i = 0; i < 50; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 20 + 's';
-                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
-                container.appendChild(particle);
-            }
-        }
-        createParticles();
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const closeMenuBtn = document.getElementById('close-menu');
-        const mobileMenu = document.getElementById('mobile-menu');
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("inview"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("inview"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+  /* Bars live inside a reveal card; also trigger if already visible */
+  document.querySelectorAll(".card .fill").forEach(function(f){
+    var card = f.closest(".card");
+    if (card && !card.classList.contains("reveal")) card.classList.add("inview");
+  });
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('active');
+  /* Blockage demo */
+  var bus = document.getElementById("demoBus");
+  var direct = document.getElementById("directBeam");
+  var uavBeam = document.getElementById("uavBeam");
+  var uavCone = document.getElementById("uavBeamCone");
+  var warn = document.getElementById("warnRing");
+  var drone = document.getElementById("demoDrone");
+  var userDot = document.getElementById("userDot");
+  var statusBox = document.getElementById("demoStatus");
+  var statusText = document.getElementById("demoStatusText");
+  var toggle = document.getElementById("demoToggle");
+  if (!bus) return;
+
+  var DURATION = 9000; /* ms per loop */
+  var start = null, rafId = null, pausedAt = 0, playing = false, inView = false;
+  var lastPhase = "";
+
+  function setPhase(phase){
+    if (phase === lastPhase) return;
+    lastPhase = phase;
+    statusBox.className = "status" + (phase === "warn" ? " warn" : phase === "switched" ? " switched" : "");
+    if (phase === "clear") statusText.textContent = "Line of sight clear. Tower link active.";
+    if (phase === "warn") statusText.textContent = "Blockage predicted. Bus approaching the beam.";
+    if (phase === "switched") statusText.textContent = "Link switched to the UAV before the blockage.";
+    if (phase === "restore") statusText.textContent = "Bus clear. Link handed back to the tower.";
+  }
+
+  function render(t){
+    /* t in 0..1. Bus travels from x=180 to x=880 (off right). */
+    var busX = 170 + t * 730;
+    bus.setAttribute("transform", "translate(" + busX + ",0)");
+    /* Drone gentle bob */
+    var bob = Math.sin(t * Math.PI * 6) * 5;
+    drone.setAttribute("transform", "translate(0," + bob + ")");
+
+    /* Beam crossing point is near x=520 on the direct line.
+       Warn when bus front is ~140px away, switch ~70px before it. */
+    var front = busX + 132;
+    var phase, directOpacity, uavOpacity, warnOpacity;
+    if (front < 380) { phase = "clear"; directOpacity = 1; uavOpacity = 0; warnOpacity = 0; }
+    else if (front < 470) { phase = "warn"; directOpacity = 1; uavOpacity = 0; warnOpacity = 1; }
+    else if (front < 700) { phase = "switched"; directOpacity = 0.12; uavOpacity = 1; warnOpacity = 0; }
+    else if (front < 800) { phase = "restore"; directOpacity = 1; uavOpacity = 0; warnOpacity = 0; }
+    else { phase = "clear"; directOpacity = 1; uavOpacity = 0; warnOpacity = 0; }
+
+    direct.setAttribute("opacity", directOpacity);
+    direct.setAttribute("stroke", phase === "switched" ? "#fb7185" : "#2dd4bf");
+    if (phase === "switched") direct.setAttribute("stroke-dasharray", "5 7");
+    else direct.removeAttribute("stroke-dasharray");
+    uavBeam.setAttribute("opacity", uavOpacity);
+    uavCone.setAttribute("opacity", uavOpacity * 0.9);
+    warn.setAttribute("opacity", warnOpacity);
+    userDot.setAttribute("fill", phase === "switched" ? "#38bdf8" : "#2dd4bf");
+    setPhase(phase);
+  }
+
+  function frame(now){
+    if (!playing) return;
+    if (start === null) start = now - pausedAt;
+    var elapsed = (now - start) % DURATION;
+    render(elapsed / DURATION);
+    rafId = requestAnimationFrame(frame);
+  }
+  function play(){
+    if (playing) return;
+    playing = true;
+    toggle.textContent = "Pause";
+    toggle.setAttribute("aria-pressed", "false");
+    rafId = requestAnimationFrame(frame);
+  }
+  function pause(){
+    if (!playing) return;
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (start !== null) pausedAt = (performance.now() - start) % DURATION;
+    start = null;
+    toggle.textContent = "Play";
+    toggle.setAttribute("aria-pressed", "true");
+  }
+
+  toggle.addEventListener("click", function(){
+    if (playing) { pause(); userPaused = true; }
+    else { userPaused = false; play(); }
+  });
+
+  var userPaused = false;
+  if (reduced) {
+    render(0.52); /* static switched state shows the idea without motion */
+    toggle.textContent = "Play";
+    toggle.setAttribute("aria-pressed", "true");
+    pausedAt = 0.52 * DURATION;
+  } else {
+    render(0);
+    var demoEl = document.querySelector(".demo");
+    if ("IntersectionObserver" in window && demoEl) {
+      var dio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          inView = e.isIntersecting;
+          if (inView && !userPaused) play();
+          else if (!inView && playing) pause();
         });
-
-        closeMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-        });
-
-        // Close mobile menu when clicking on a link
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-            });
-        });
-
-        // Scroll reveal animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    
-                    // Animate skill bars
-                    if (entry.target.querySelector('.skill-progress')) {
-                        entry.target.querySelectorAll('.skill-progress').forEach(bar => {
-                            const width = bar.getAttribute('data-width');
-                            setTimeout(() => {
-                                bar.style.width = width + '%';
-                            }, 200);
-                        });
-                    }
-                    
-                    // Animate stat numbers
-                    if (entry.target.querySelector('.stat-number')) {
-                        entry.target.querySelectorAll('.stat-number').forEach(stat => {
-                            const raw = stat.getAttribute('data-target');
-                            const suffix = raw.replace(/[0-9]/g, '');
-                            const target = parseInt(raw);
-                            let current = 0;
-                            const increment = Math.max(target / 50, 1);
-                            const timer = setInterval(() => {
-                                current += increment;
-                                if (current >= target) {
-                                    stat.textContent = target + suffix;
-                                    clearInterval(timer);
-                                } else {
-                                    stat.textContent = Math.floor(current);
-                                }
-                            }, 30);
-                        });
-                    }
-                }
-            });
-        }, observerOptions);
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('shadow-lg');
-            } else {
-                nav.classList.remove('shadow-lg');
-            }
-        });
-    </script>
+      }, { threshold: 0.25 });
+      dio.observe(demoEl);
+    } else {
+      play();
+    }
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var KB=[
+    {k:["esa","european space","funded","funding","grant"],a:"The portfolio does not list ESA-funded projects or grant details, so I won't guess. Message Iftikhar on LinkedIn and he can confirm directly."},
+    {k:["jamming","jammer","spoofing"],a:"The portfolio does not list specific jamming or spoofing work. His evidenced navigation work is satellite navigation and LEO PNT from his Cranfield role and current research interests. For detail, message him on LinkedIn."},
+    {k:["hardware","sdr","equipment","lab","device"],a:"The portfolio does not list specific hardware or lab equipment, so I can't confirm that here. Message Iftikhar on LinkedIn for the specifics."},
+    {k:["beam"],a:"Beam prediction is central to his PhD work. Using camera images and machine learning, the system predicts which mmWave beam a drone link should use before measuring every option. Reported accuracy is about 90% top-1 and nearly 100% top-3. See: Vision-assisted beam prediction for real world 6G drone communication (PIMRC 2023)."},
+    {k:["blockage","bus","handover"],a:"In his blockage prediction work, the UAV is the service provider and things like a bus are the blockers. The system senses or predicts the blockage early so the link can reroute before it drops, instead of reacting after the user disconnects."},
+    {k:["energy","landing","battery","hover"],a:"Collaborative Glasgow work he co-authored found UAV base stations using designated landing stations used about 95% less energy and gave more than 20 times longer service than optimal hovering. That figure comes from Attai Ibrahim Abubakar's 2022 Glasgow thesis work, with trade-offs in coverage and throughput."},
+    {k:["cranfield"],a:"Before Glasgow, he spent two years at Cranfield University, UK, as a Research Fellow in Satellite Navigation. He also completed a PGCert in Academic Practice there."},
+    {k:["teach","taught","teaching","lecturer","students","afhea"],a:"He holds AFHEA and a PGCert in Academic Practice from Cranfield, with teaching alongside his research roles. The portfolio does not list individual modules, so message him on LinkedIn for teaching specifics."},
+    {k:["gps","gnss","satellite","navigation","pnt","leo"],a:"Satellite navigation is a core thread: he was a Research Fellow in Satellite Navigation at Cranfield for two years, and LEO PNT and resilient navigation remain part of his research interests alongside UAV communications."},
+    {k:["publication","paper","published","journal","conference"],a:"Selected publications:\n- Vision-assisted beam prediction for real world 6G drone communication (PIMRC 2023)\n- Latency-aware blockage prediction in vision-aided federated wireless networks (2023)\n- A survey on energy optimization techniques in UAV-based cellular networks (Drones, 2023)\n- Coverage and throughput analysis of an energy efficient UAV base station positioning scheme (Computer Networks, 2023)\n- UAV-assisted 5G networks for optimised coverage under dynamic traffic load (2022)\nFull list via his ORCID and Google Scholar links on this page."},
+    {k:["phd","doctorate","thesis","supervisor"],a:"He completed his PhD at the University of Glasgow in 2025, on machine learning and computer vision for advanced UAV communications, supervised by Prof Sajjad Hussain and Dr Ahmed Zoha."},
+    {k:["current","now","glasgow","role","job","postdoc"],a:"He is a Postdoctoral Research Associate in the James Watt School of Engineering at the University of Glasgow, in the Autonomous Systems and Connectivity group, since November 2026. His work centres on UAV communications for 5G and 6G, with vision-aided beam and blockage prediction."},
+    {k:["research","uav","drone","6g","5g","mmwave","thz","federated"],a:"His research treats UAVs as flying base stations for 5G and 6G. Main threads: vision-aided mmWave beam prediction, proactive blockage prediction, energy optimisation in UAV cellular networks, federated wireless networks, THz communications, and LEO PNT and satellite navigation."},
+    {k:["skill","python","machine learning","computer vision","programming","expertise"],a:"Evidenced skills on this page: UAV communications, 5G and 6G, mmWave beam management, machine learning and computer vision for wireless systems, satellite navigation and LEO PNT, and university teaching (AFHEA, PGCert)."},
+    {k:["ieee","global talent","award","recognition","member"],a:"He is an IEEE member, including the Communications Society and the Aerospace and Electronic Systems Society. He holds AFHEA and is endorsed as Global Talent by the Royal Academy of Engineering."},
+    {k:["contact","email","reach","message","linkedin","orcid","github","scholar"],a:"The quickest way is LinkedIn: linkedin.com/in/iftikhar-ahmad1. His ORCID is 0000-0002-6861-7213, GitHub is github.com/iftikharahm3-hash, and publications are on Google Scholar. All are linked in the contact section above."},
+    {k:["assistant","who are you","portfolio assistant"],a:"I'm Iftikhar's portfolio assistant. Ask me about his research, projects, teaching, publications or skills."}
+  ];
+  var FALLBACK="I don't have that in the verified facts on this page, so I won't guess. Try asking about his research, Cranfield role, teaching, publications or skills, or message Iftikhar on LinkedIn: linkedin.com/in/iftikhar-ahmad1";
+  function answer(q){
+    var s=" "+q.toLowerCase()+" ";
+    for(var i=0;i<KB.length;i++){
+      for(var j=0;j<KB[i].k.length;j++){
+        if(s.indexOf(KB[i].k[j])!==-1) return KB[i].a;
+      }
+    }
+    return FALLBACK;
+  }
+  var log=document.getElementById("chat-log");
+  var input=document.getElementById("ask-input");
+  function addBubble(text,who){
+    var d=document.createElement("div");
+    d.className="bubble "+who;
+    d.textContent=text;
+    log.appendChild(d);
+    d.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function ask(q){
+    q=(q||"").trim();
+    if(!q) return;
+    addBubble(q,"visitor");
+    addBubble(answer(q),"assistant");
+    input.value="";
+  }
+  document.getElementById("ask-btn").addEventListener("click",function(){ask(input.value);});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(input.value);}});
+  var chips=document.querySelectorAll(".chip");
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener("click",function(){ask(this.textContent);});
+  }
+  var tabAsk=document.getElementById("tab-ask"),tabFit=document.getElementById("tab-fit");
+  var panelAsk=document.getElementById("panel-ask"),panelFit=document.getElementById("panel-fit");
+  function selectTab(fit){
+    tabAsk.setAttribute("aria-selected",fit?"false":"true");
+    tabFit.setAttribute("aria-selected",fit?"true":"false");
+    panelAsk.hidden=fit;
+    panelFit.hidden=!fit;
+  }
+  tabAsk.addEventListener("click",function(){selectTab(false);});
+  tabFit.addEventListener("click",function(){selectTab(true);});
+  var SKILLS=[
+    ["UAV / drone communications",["uav","drone","unmanned"]],
+    ["6G and 5G networks",["6g","5g","next generation","cellular"]],
+    ["mmWave and beam management",["mmwave","millimetre","millimeter","beamforming","beam management","beam prediction"]],
+    ["Machine learning",["machine learning","deep learning","neural","ai/ml","artificial intelligence"]],
+    ["Computer vision",["computer vision","image processing","vision-aided","vision aided"]],
+    ["Satellite navigation / GNSS / PNT",["satellite navigation","gnss","gps","pnt","positioning","navigation"]],
+    ["THz communications",["thz","terahertz"]],
+    ["Federated learning / wireless networks",["federated"]],
+    ["Energy optimisation",["energy optim","energy efficien","power consumption"]],
+    ["Teaching and academic practice",["teaching","lecturer","tutor","curriculum","students","afhea"]],
+    ["Research publications",["publication","publishing","journal","conference paper","research fellow","postdoc"]]
+  ];
+  var WATCH=[
+    ["Python",["python"]],["MATLAB",["matlab"]],["C++",["c++"]],["Java",["java"]],
+    ["hardware / SDR prototyping",["sdr","software defined radio","fpga","embedded"]],
+    ["cloud / DevOps",["kubernetes","docker","aws","azure","devops"]],
+    ["data engineering",["sql","spark","data pipeline"]],
+    ["project management",["project management","prince2","agile","scrum"]],
+    ["cybersecurity",["cybersecurity","penetration","security clearance"]]
+  ];
+  function fitCheck(text){
+    var s=text.toLowerCase();
+    var matched=[],gaps=[];
+    SKILLS.forEach(function(pair){
+      var hit=pair[1].some(function(k){return s.indexOf(k)!==-1;});
+      if(hit) matched.push(pair[0]);
+    });
+    WATCH.forEach(function(pair){
+      var hit=pair[1].some(function(k){return s.indexOf(k)!==-1;});
+      if(hit) gaps.push(pair[0]);
+    });
+    var verdict=matched.length>=4?"Strong fit on the evidenced skills.":matched.length>=2?"Partial fit: a real overlap, with areas to discuss.":matched.length===1?"Limited overlap on the evidenced skills.":"No clear overlap with the skills evidenced on this page.";
+    var out=verdict;
+    if(matched.length) out+="\n\nMatched strengths: "+matched.join("; ")+".";
+    if(gaps.length) out+="\n\nNot evidenced on this portfolio, so worth asking him directly: "+gaps.join("; ")+".";
+    out+="\n\nThis is a keyword check against this page only, not a judgement on the full CV. Message Iftikhar on LinkedIn to discuss the role.";
+    return out;
+  }
+  var fitLog=document.getElementById("fit-log");
+  document.getElementById("fit-btn").addEventListener("click",function(){
+    var text=document.getElementById("fit-input").value.trim();
+    fitLog.innerHTML="";
+    var d=document.createElement("div");
+    d.className="bubble assistant";
+    d.textContent=text?fitCheck(text):"Paste a role description first, then tap Check fit.";
+    fitLog.appendChild(d);
+    d.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+})();
+</script>
 </body>
 </html>
